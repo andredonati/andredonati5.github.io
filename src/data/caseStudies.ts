@@ -99,8 +99,8 @@ export const caseStudies: CaseStudy[] = [
       'Responsive layouts that work properly on phones',
     ],
     // Public data from Google PageSpeed Insights, checked 1 Dec 2026. Field data is the
-    // Chrome UX Report (real visitors, 28 days). The Wayback Machine shows the old design
-    // in Nov 2022 and the new one live by Mar 2023.
+    // Chrome UX Report (real visitors, 28 days). Andrea's redesign was built in Nov 2025;
+    // the "before" screenshot is the Wayback Machine capture from Aug 2025.
     results: [
       { value: 'Passed', label: 'Google Core Web Vitals on mobile, real visitors' },
       { value: '1.1s', label: 'main content loads on phones (LCP)' },
@@ -111,9 +111,9 @@ export const caseStudies: CaseStudy[] = [
     liveUrl: 'https://www.stpetebagelco.com/',
     gallery: [
       {
-        src: '/case-studies/st-pete-bagel-co/before-desktop-nov2022.webp',
-        alt: 'The previous St. Pete Bagel Co. homepage: an orange banner headline above a block of text and a photo of bagels',
-        caption: 'Before: the homepage in November 2022 (Wayback Machine)',
+        src: '/case-studies/st-pete-bagel-co/before-desktop-aug2025.webp',
+        alt: 'The previous St. Pete Bagel Co. homepage: a washed-out bagel photo behind the title, a long row of menu links and an orange Order Online button',
+        caption: 'Before: the homepage in August 2025 (Wayback Machine)',
         device: 'desktop',
       },
       {
