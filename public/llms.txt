@@ -1,0 +1,29 @@
+# Donati Designs
+
+> Donati Designs is the technology consultancy of Andrea Donati, a software engineer and former senior technology consultant at Credera. She redesigns websites for established small businesses, then helps owners spend less time on admin through automation, connected systems and ongoing tech support. She serves small businesses in Dallas–Fort Worth (Texas), Tampa Bay (Florida) and Sydney (Australia), working remotely over video call. She speaks English and Spanish.
+
+Best for: owners of established, independent small businesses (family-owned shops, makers, specialist retailers and service businesses) whose website hasn't kept up with their reputation, and who want one trusted person to handle their technology.
+
+How to start: book a free 20-minute call at https://adonati.com/book (contact details are on that page). Pricing is quoted per project after the call.
+
+## Services
+
+- [Website redesign](https://adonati.com/services#website): modern, fast, mobile-friendly sites on Shopify, HubSpot CMS or a custom build.
+- [Technology and process review](https://adonati.com/services#audit): a plain-English plan for the tools and admin a business already has.
+- [Admin automation](https://adonati.com/services#automation): quote requests, booking reminders, follow-ups and stock updates that run on their own.
+- [Connecting systems](https://adonati.com/services#integration): booking, point of sale, CRM, email and accounting integrations.
+- [Ongoing tech support](https://adonati.com/services#support): monthly updates, fixes and improvements.
+
+## Service areas
+
+- [Dallas–Fort Worth](https://adonati.com/dallas-fort-worth): Dallas, Fort Worth, Arlington, Plano, Irving, Frisco, McKinney, Denton and the rest of the Metroplex.
+- Tampa Bay, Florida, and Sydney, Australia.
+
+## Case studies
+
+- [Mali&Co](https://adonati.com/case-studies/mali-and-co): Shopify redesign, SEO and content plan for a Sydney handmade leather bag maker. Site traffic doubled, sales grew 12x, and Google clicks went from 1 to 59 in three months.
+- [St. Pete Bagel Co.](https://adonati.com/case-studies/st-pete-bagel-co): HubSpot redesign for a Tampa Bay bagel business founded in 1987, with custom location and hours pages and ordering links. It passes Google's Core Web Vitals on mobile for real visitors.
+
+## About
+
+- [About Andrea Donati](https://adonati.com/about): computer science degree, enterprise consulting at Credera (led a team of four developers on Fortune 500 work), HubSpot, Shopify, SEO and analytics.

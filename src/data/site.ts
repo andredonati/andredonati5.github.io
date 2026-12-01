@@ -8,7 +8,7 @@ export const site = {
   url: 'https://adonati.com',
   email: 'andydonati55@gmail.com',
   location: 'Sydney, Australia',
-  serves: 'Working with businesses in Australia and the US',
+  serves: 'Serving Dallas–Fort Worth, Tampa Bay and Sydney',
 
   // Google Calendar appointment schedule. `bookingEmbed` is for the iframe,
   // `bookingLink` opens the same page in a new tab.

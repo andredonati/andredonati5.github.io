@@ -12,16 +12,48 @@
       {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
+        "@id": "https://adonati.com/#business",
         "name": "Donati Designs",
-        "description": "Website redesign, technology consulting and admin automation for established small businesses.",
+        "alternateName": "Andrea Donati",
+        "slogan": "You focus on running your business. I'll take care of the technology.",
+        "description": "Website redesign, admin automation, systems integration and ongoing technology support for established small businesses in Dallas–Fort Worth, Tampa Bay and Sydney.",
         "url": "https://adonati.com",
         "image": "https://adonati.com/og-image.jpg",
         "email": "andydonati55@gmail.com",
-        "areaServed": ["AU", "US"],
+        "priceRange": "Quoted per project",
+        "knowsLanguage": ["en", "es"],
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Dallas–Fort Worth metropolitan area, Texas, US" },
+          { "@type": "AdministrativeArea", "name": "Tampa Bay area, Florida, US" },
+          { "@type": "City", "name": "Sydney, New South Wales, Australia" }
+        ],
+        "knowsAbout": [
+          "Website redesign",
+          "Small business websites",
+          "Shopify",
+          "HubSpot CMS",
+          "Search engine optimization",
+          "Admin workflow automation",
+          "Systems integration",
+          "Google Analytics 4"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website redesign" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Technology and process review" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Admin automation" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Systems integration" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ongoing technology support" } }
+          ]
+        },
         "founder": {
           "@type": "Person",
+          "@id": "https://adonati.com/#andrea",
           "name": "Andrea Donati",
           "jobTitle": "Technology consultant and software engineer",
+          "url": "https://adonati.com/about",
           "knowsLanguage": ["en", "es"]
         }
       }

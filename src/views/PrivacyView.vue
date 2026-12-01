@@ -60,8 +60,7 @@ const updated = '1 December 2026'
       <h2>Contact</h2>
       <p>
         For any privacy question or request, email
-        <a :href="`mailto:${site.email}`" class="text-link">{{ site.email }}</a
-        >.
+        <a :href="`mailto:${site.email}`" class="text-link">{{ site.email }}</a>.
       </p>
     </div>
   </section>

@@ -12,6 +12,11 @@ export const routes: RouteRecordRaw[] = [
   { path: '/services', name: 'services', component: () => import('@/views/ServicesView.vue') },
   { path: '/about', name: 'about', component: () => import('@/views/AboutView.vue') },
   { path: '/book', name: 'book', component: () => import('@/views/BookView.vue') },
+  {
+    path: '/dallas-fort-worth',
+    name: 'dfw',
+    component: () => import('@/views/DallasFortWorthView.vue'),
+  },
   { path: '/privacy', name: 'privacy', component: () => import('@/views/PrivacyView.vue') },
   // Old URLs from the previous site (static redirect pages also exist in /public for direct visits)
   { path: '/contact', redirect: '/book' },

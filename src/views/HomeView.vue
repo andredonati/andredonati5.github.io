@@ -32,7 +32,7 @@ const offPlate = [
   <section class="hero" aria-labelledby="hero-heading">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="kicker">Donati Designs · {{ site.location }}</span>
+        <span class="kicker">Donati Designs · Serving Dallas–Fort Worth, Tampa Bay & Sydney</span>
         <h1 id="hero-heading">
           You focus on running your business.
           <span class="mark">I’ll take care of the technology.</span>

@@ -18,6 +18,7 @@ function pagePaths() {
     '/services',
     '/about',
     '/book',
+    '/dallas-fort-worth',
     '/privacy',
   ]
 }
