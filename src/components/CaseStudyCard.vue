@@ -53,8 +53,8 @@ withDefaults(defineProps<{ study: CaseStudy; featured?: boolean; headingLevel?: 
 }
 
 .card:hover {
-  border-color: var(--indigo);
-  box-shadow: 0 10px 30px -18px rgba(34, 24, 88, 0.45);
+  border-color: var(--primary);
+  box-shadow: 0 10px 30px -18px rgba(var(--primary-deep-rgb), 0.45);
 }
 
 .body {
@@ -98,18 +98,18 @@ withDefaults(defineProps<{ study: CaseStudy; featured?: boolean; headingLevel?: 
   display: inline-block;
   margin-top: 1.25rem;
   font-weight: 600;
-  color: var(--indigo);
+  color: var(--primary);
 }
 
 .card:hover .more {
   text-decoration: underline;
-  text-decoration-color: var(--saffron);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
 .results {
-  background: var(--indigo-deep);
+  background: var(--primary-deep);
   color: var(--paper);
   padding: clamp(1.5rem, 3vw, 2.25rem);
   display: grid;
@@ -127,7 +127,7 @@ withDefaults(defineProps<{ study: CaseStudy; featured?: boolean; headingLevel?: 
   font-weight: 700;
   font-size: clamp(2rem, 4vw, 2.6rem);
   line-height: 1;
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .result dt {

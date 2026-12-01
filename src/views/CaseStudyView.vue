@@ -119,7 +119,7 @@ if (study.value) {
 
 .crumb a {
   text-decoration: none;
-  color: var(--indigo);
+  color: var(--primary);
 }
 
 .tag-draft {
@@ -148,7 +148,7 @@ if (study.value) {
 }
 
 .results-band {
-  background: var(--indigo-deep);
+  background: var(--primary-deep);
   color: var(--paper);
   padding: 3rem 0;
 }
@@ -169,7 +169,7 @@ if (study.value) {
   font-weight: 700;
   font-size: clamp(2.5rem, 6vw, 3.6rem);
   line-height: 1;
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .results dt {
@@ -202,7 +202,7 @@ if (study.value) {
 
 .quote {
   margin-top: 3rem;
-  border-left: 4px solid var(--saffron);
+  border-left: 4px solid var(--accent);
   padding-left: 1.5rem;
   font-family: var(--font-display);
   font-size: 1.4rem;

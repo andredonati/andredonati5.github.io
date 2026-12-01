@@ -145,7 +145,7 @@ h1 {
 
 .photo img {
   border-radius: var(--radius);
-  box-shadow: -14px 14px 0 var(--indigo);
+  box-shadow: -14px 14px 0 var(--primary);
   width: 100%;
 }
 
@@ -159,7 +159,7 @@ h1 {
   background: var(--white);
   border-radius: var(--radius);
   padding: 1.75rem;
-  border-left: 4px solid var(--saffron);
+  border-left: 4px solid var(--accent);
 }
 
 .bg-item h3 {
@@ -180,7 +180,7 @@ h1 {
 .principles h3 {
   margin-bottom: 0.5rem;
   padding-top: 1rem;
-  border-top: 3px solid var(--indigo);
+  border-top: 3px solid var(--primary);
 }
 
 @media (max-width: 820px) {

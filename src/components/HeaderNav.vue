@@ -86,11 +86,11 @@ const links = [
   font-weight: 700;
   font-size: 1.3rem;
   letter-spacing: -0.02em;
-  color: var(--indigo-deep);
+  color: var(--primary-deep);
 }
 
 .dot {
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .wordmark-sub {
@@ -116,7 +116,7 @@ const links = [
 
 .nav-link:hover,
 .nav-link.router-link-active {
-  border-color: var(--saffron);
+  border-color: var(--accent);
 }
 
 .nav-cta {
@@ -214,7 +214,7 @@ const links = [
   }
 
   .mobile-link.router-link-active {
-    color: var(--indigo);
+    color: var(--primary);
   }
 
   .mobile-cta {

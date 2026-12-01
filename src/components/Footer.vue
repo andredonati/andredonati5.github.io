@@ -57,7 +57,7 @@ const year = new Date().getFullYear()
 }
 
 .dot {
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .sub,
@@ -86,8 +86,8 @@ const year = new Date().getFullYear()
 
 .links a:hover,
 .bottom a:hover {
-  color: var(--saffron);
-  border-color: var(--saffron);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .bottom {
