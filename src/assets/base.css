@@ -19,6 +19,7 @@
   --accent: #ff7a5c;
   --accent-rgb: 255, 122, 92;
   --accent-hover: #ff9177;
+  --on-accent: var(--ink); /* text colour on accent buttons */
   --accent-text: #b2412a; /* coral dark enough for text on light backgrounds (AA) */
 
   /* Previous palette (indigo + saffron), kept for reference:
@@ -129,7 +130,7 @@ button {
   top: -4rem;
   z-index: 1000;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   padding: 0.6rem 1rem;
   border-radius: var(--radius-sm);
   font-weight: 600;
@@ -248,7 +249,7 @@ button {
 
 .btn-primary {
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
