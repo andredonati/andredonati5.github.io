@@ -147,8 +147,8 @@ const steps = [
 }
 
 .start {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--highlight);
+  color: var(--ink);
 }
 
 .service h2 {

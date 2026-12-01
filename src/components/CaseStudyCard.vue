@@ -127,7 +127,7 @@ withDefaults(defineProps<{ study: CaseStudy; featured?: boolean; headingLevel?: 
   font-weight: 700;
   font-size: clamp(2rem, 4vw, 2.6rem);
   line-height: 1;
-  color: var(--accent);
+  color: var(--highlight);
 }
 
 .result dt {

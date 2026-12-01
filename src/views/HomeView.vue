@@ -231,8 +231,8 @@ const offPlate = [
 }
 
 .check {
-  color: var(--on-accent);
-  background: var(--accent);
+  color: var(--ink);
+  background: var(--highlight);
   border-radius: 4px;
   width: 1.3rem;
   height: 1.3rem;
@@ -267,7 +267,7 @@ const offPlate = [
 }
 
 .service:nth-child(2) {
-  border-top-color: var(--accent);
+  border-top-color: var(--highlight);
 }
 
 .num {
@@ -297,7 +297,7 @@ const offPlate = [
 
 .photo img {
   border-radius: var(--radius);
-  box-shadow: 14px 14px 0 var(--accent);
+  box-shadow: 14px 14px 0 var(--highlight);
   width: 100%;
 }
 

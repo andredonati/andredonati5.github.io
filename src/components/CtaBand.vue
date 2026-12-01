@@ -40,7 +40,7 @@ withDefaults(defineProps<{ heading?: string; text?: string }>(), {
   width: 340px;
   height: 340px;
   border-radius: 50%;
-  border: 48px solid rgba(var(--accent-rgb), 0.14);
+  border: 48px solid rgba(var(--highlight-rgb), 0.16);
   pointer-events: none;
 }
 

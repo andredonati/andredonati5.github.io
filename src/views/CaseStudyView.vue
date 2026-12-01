@@ -169,7 +169,7 @@ if (study.value) {
   font-weight: 700;
   font-size: clamp(2.5rem, 6vw, 3.6rem);
   line-height: 1;
-  color: var(--accent);
+  color: var(--highlight);
 }
 
 .results dt {

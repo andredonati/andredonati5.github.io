@@ -2,32 +2,34 @@
    Swap colours here. "primary" = the deep brand colour (hero, footer bands),
    "accent" = buttons and highlights. The *-rgb values must match their hex. */
 :root {
-  --ink: #15201f;
-  --ink-soft: #46524f;
-  --paper: #fbfaf7;
-  --paper-warm: #fff1ec;
+  --ink: #17142b;
+  --ink-soft: #4a4660;
+  --paper: #fbfaf6;
+  --paper-warm: var(--highlight-tint);
   --white: #ffffff;
 
-  /* Teal */
-  --primary: #0f6e68;
-  --primary-rgb: 15, 110, 104;
-  --primary-deep: #0d3b3c;
-  --primary-deep-rgb: 13, 59, 60;
-  --primary-tint: #e4f2ef;
+  /* Purple */
+  --primary: #3d2b99;
+  --primary-rgb: 61, 43, 153;
+  --primary-deep: #221858;
+  --primary-deep-rgb: 34, 24, 88;
+  --primary-tint: #eeebfb;
 
-  /* Coral */
-  --accent: #ff7a5c;
-  --accent-rgb: 255, 122, 92;
-  --accent-hover: #ff9177;
+  /* Lilac */
+  --accent: #b9a8ff;
+  --accent-rgb: 185, 168, 255;
+  --accent-hover: #c9bcff;
   --on-accent: var(--ink); /* text colour on accent buttons */
-  --accent-text: #b2412a; /* coral dark enough for text on light backgrounds (AA) */
+  --accent-text: #5b45c9; /* lilac dark enough for text on light backgrounds (AA) */
 
-  /* Previous palette (indigo + saffron), kept for reference:
-     --primary #3d2b99 / 61,43,153 · --primary-deep #221858 / 34,24,88 · --primary-tint #eeebfb
-     --accent #f4a51c / 244,165,28 · --accent-hover #ffb93d · --accent-text #8a5300 · --paper-warm #fdf3dc */
+  /* Mint highlight: used sparingly (result numbers, checkmarks, small tags) */
+  --highlight: #7fdcc0;
+  --highlight-rgb: 127, 220, 192;
+  --highlight-tint: #ecf8f3;
+  --highlight-text: #1f7a5f; /* mint dark enough for text on light backgrounds (AA) */
 
-  --line: rgba(21, 32, 31, 0.12);
-  --line-strong: rgba(21, 32, 31, 0.24);
+  --line: rgba(23, 20, 43, 0.12);
+  --line-strong: rgba(23, 20, 43, 0.24);
   --line-on-dark: rgba(251, 250, 246, 0.18);
 
   --error: #a8402b;
@@ -119,9 +121,15 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--primary);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+.hero :focus-visible,
+.section-dark :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--accent);
 }
 
 .skip-link {
@@ -216,7 +224,7 @@ button {
 }
 
 .mark-under {
-  background: linear-gradient(transparent 62%, rgba(var(--accent-rgb), 0.45) 62%);
+  background: linear-gradient(transparent 62%, rgba(var(--highlight-rgb), 0.55) 62%);
   padding: 0 0.1em;
 }
 
@@ -342,7 +350,7 @@ button {
   width: 0.7rem;
   height: 0.7rem;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--highlight);
 }
 
 .visually-hidden {
