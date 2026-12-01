@@ -82,8 +82,17 @@ if (study.value) {
         </div>
       </div>
 
-      <div v-if="study.image" class="wrap shot">
-        <img :src="study.image.src" :alt="study.image.alt" loading="lazy" />
+      <div v-if="study.gallery?.length" class="wrap gallery">
+        <figure v-for="g in study.gallery" :key="g.src" :class="['shot', g.device]">
+          <img
+            :src="g.src"
+            :alt="g.alt"
+            :width="g.device === 'desktop' ? 1280 : 390"
+            :height="g.device === 'desktop' ? 801 : 844"
+            loading="lazy"
+          />
+          <figcaption>{{ g.caption }}</figcaption>
+        </figure>
       </div>
 
       <div v-if="study.quote" class="wrap">
@@ -191,13 +200,26 @@ if (study.value) {
   gap: clamp(2rem, 5vw, 4rem);
 }
 
-.shot {
-  margin-top: 3rem;
+.gallery {
+  margin-top: 3.5rem;
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
 }
 
 .shot img {
+  width: 100%;
   border-radius: var(--radius);
   border: 1px solid var(--line);
+  box-shadow: 0 12px 30px -20px rgba(var(--primary-deep-rgb), 0.5);
+}
+
+.shot figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: 0.6rem;
 }
 
 .quote {
@@ -220,8 +242,13 @@ if (study.value) {
 }
 
 @media (max-width: 820px) {
-  .body {
+  .body,
+  .gallery {
     grid-template-columns: 1fr;
+  }
+
+  .shot.mobile {
+    max-width: 260px;
   }
 }
 </style>

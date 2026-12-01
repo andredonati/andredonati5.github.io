@@ -29,7 +29,7 @@ npm run preview  # serve dist/ locally
 1. Open `src/data/caseStudies.ts` and copy an existing entry.
 2. Fill in the fields. Use only real facts: no invented numbers, quotes or logos.
 3. Leave `published: false` until the client agrees to be named. Drafts show in `npm run dev` with a "Draft" badge but are left out of the live site and the sitemap.
-4. Optional screenshot: save it as `public/case-studies/<slug>/home.webp` and set `image: { src: '/case-studies/<slug>/home.webp', alt: '…' }`.
+4. Optional screenshots: save them in `public/case-studies/<slug>/` and list them in `gallery` (see the St. Pete entry). Files in `public/` go live even while the case study is a draft.
 5. Set `published: true`, then commit and push. The page appears at `/case-studies/<slug>`, is listed on `/work` and is added to `sitemap.xml` automatically.
 
 ## URLs

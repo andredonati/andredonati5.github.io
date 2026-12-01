@@ -8,8 +8,9 @@
 //
 // Each published entry becomes a page at /case-studies/<slug>.
 //
-// Images are optional. Put them in /public/case-studies/<slug>/ and reference
-// them as '/case-studies/<slug>/file.webp'.
+// Screenshots are optional. Put them in /public/case-studies/<slug>/ and list
+// them in `gallery` ('desktop' shots are 1280×800, 'mobile' shots 390×844).
+// Anything in /public goes live even while a case study is a draft.
 //
 // Rule: only real facts. No invented numbers, quotes or logos.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -17,6 +18,13 @@
 export interface CaseStudyResult {
   value: string
   label: string
+}
+
+export interface GalleryImage {
+  src: string
+  alt: string
+  caption: string
+  device: 'desktop' | 'mobile'
 }
 
 export interface CaseStudy {
@@ -40,7 +48,7 @@ export interface CaseStudy {
   resultsNote?: string
   quote?: { text: string; author: string }
   liveUrl?: string
-  image?: { src: string; alt: string }
+  gallery?: GalleryImage[]
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -72,9 +80,8 @@ export const caseStudies: CaseStudy[] = [
     liveUrl: 'https://maliandco.com.au/',
   },
   {
-    // DRAFT: waiting on the client's OK to be named. Don't publish until confirmed.
     slug: 'st-pete-bagel-co',
-    published: false,
+    published: true,
     client: 'St. Pete Bagel Co.',
     summary: 'A family bagel business with several locations around Tampa Bay',
     location: 'Tampa Bay, Florida',
@@ -92,8 +99,8 @@ export const caseStudies: CaseStudy[] = [
       'Responsive layouts that work properly on phones',
     ],
     // Public data from Google PageSpeed Insights, checked 1 Dec 2026. Field data is the
-    // Chrome UX Report (real visitors, 28 days). The archive shows the new design live by
-    // Mar 2023 (old design last seen Nov 2022). Confirm the launch date with Andrea.
+    // Chrome UX Report (real visitors, 28 days). The Wayback Machine shows the old design
+    // in Nov 2022 and the new one live by Mar 2023.
     results: [
       { value: 'Passed', label: 'Google Core Web Vitals on mobile, real visitors' },
       { value: '1.1s', label: 'main content loads on phones (LCP)' },
@@ -102,6 +109,26 @@ export const caseStudies: CaseStudy[] = [
     resultsNote:
       'Speed figures are Google’s own measurements from real visitors on phones (Chrome UX Report, 28 days to 1 Dec 2026).',
     liveUrl: 'https://www.stpetebagelco.com/',
+    gallery: [
+      {
+        src: '/case-studies/st-pete-bagel-co/before-desktop-nov2022.webp',
+        alt: 'The previous St. Pete Bagel Co. homepage: an orange banner headline above a block of text and a photo of bagels',
+        caption: 'Before: the homepage in November 2022 (Wayback Machine)',
+        device: 'desktop',
+      },
+      {
+        src: '/case-studies/st-pete-bagel-co/after-desktop-dec2026.webp',
+        alt: 'The redesigned St. Pete Bagel Co. homepage: a full-screen sesame bagel photo with the bagel mascot, menu and an Order Now button',
+        caption: 'After: the redesigned homepage',
+        device: 'desktop',
+      },
+      {
+        src: '/case-studies/st-pete-bagel-co/after-mobile-dec2026.webp',
+        alt: 'The redesigned homepage on a phone, with a compact menu button',
+        caption: 'After, on a phone',
+        device: 'mobile',
+      },
+    ],
   },
 ]
 
