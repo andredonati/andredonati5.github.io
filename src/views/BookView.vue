@@ -144,7 +144,7 @@ h1 {
 }
 
 .expect {
-  background: var(--indigo-tint);
+  background: var(--primary-tint);
   border-radius: var(--radius);
   padding: 1.5rem;
 }
@@ -152,13 +152,13 @@ h1 {
 .expect-title {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--indigo);
+  color: var(--primary);
   margin-bottom: 0.9rem;
 }
 
 .expect-title::before {
   content: '// ';
-  color: var(--saffron-deep);
+  color: var(--accent-text);
 }
 
 .scheduler-section {
@@ -167,10 +167,10 @@ h1 {
 
 .scheduler {
   background: var(--white);
-  border: 2px solid var(--indigo);
+  border: 2px solid var(--primary);
   border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 10px 10px 0 var(--saffron);
+  box-shadow: 10px 10px 0 var(--accent);
 }
 
 .scheduler iframe {
@@ -252,8 +252,8 @@ textarea {
 input:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--indigo);
-  box-shadow: 0 0 0 3px rgba(61, 43, 153, 0.18);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.18);
 }
 
 .form .btn {
@@ -269,7 +269,7 @@ textarea:focus {
   background: var(--white);
   border-radius: var(--radius);
   padding: 2rem;
-  border-left: 4px solid var(--saffron);
+  border-left: 4px solid var(--accent);
 }
 
 @media (max-width: 820px) {

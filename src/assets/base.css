@@ -1,22 +1,32 @@
-/* Design tokens: technical-editorial base (ink on paper, mono labels)
-   with a richer indigo + saffron palette. */
+/* ── Palette ──────────────────────────────────────────────────────────────
+   Swap colours here. "primary" = the deep brand colour (hero, footer bands),
+   "accent" = buttons and highlights. The *-rgb values must match their hex. */
 :root {
-  --ink: #17142b;
-  --ink-soft: #4a4660;
-  --paper: #fbfaf6;
-  --paper-warm: #fdf3dc;
+  --ink: #15201f;
+  --ink-soft: #46524f;
+  --paper: #fbfaf7;
+  --paper-warm: #fff1ec;
   --white: #ffffff;
 
-  --indigo: #3d2b99;
-  --indigo-deep: #221858;
-  --indigo-tint: #eeebfb;
+  /* Teal */
+  --primary: #0f6e68;
+  --primary-rgb: 15, 110, 104;
+  --primary-deep: #0d3b3c;
+  --primary-deep-rgb: 13, 59, 60;
+  --primary-tint: #e4f2ef;
 
-  --saffron: #f4a51c;
-  --saffron-hover: #ffb93d;
-  --saffron-deep: #8a5300; /* saffron for text on light backgrounds (AA) */
+  /* Coral */
+  --accent: #ff7a5c;
+  --accent-rgb: 255, 122, 92;
+  --accent-hover: #ff9177;
+  --accent-text: #b2412a; /* coral dark enough for text on light backgrounds (AA) */
 
-  --line: rgba(23, 20, 43, 0.12);
-  --line-strong: rgba(23, 20, 43, 0.24);
+  /* Previous palette (indigo + saffron), kept for reference:
+     --primary #3d2b99 / 61,43,153 · --primary-deep #221858 / 34,24,88 · --primary-tint #eeebfb
+     --accent #f4a51c / 244,165,28 · --accent-hover #ffb93d · --accent-text #8a5300 · --paper-warm #fdf3dc */
+
+  --line: rgba(21, 32, 31, 0.12);
+  --line-strong: rgba(21, 32, 31, 0.24);
   --line-on-dark: rgba(251, 250, 246, 0.18);
 
   --error: #a8402b;
@@ -108,7 +118,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--saffron);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -118,7 +128,7 @@ button {
   left: 1rem;
   top: -4rem;
   z-index: 1000;
-  background: var(--saffron);
+  background: var(--accent);
   color: var(--ink);
   padding: 0.6rem 1rem;
   border-radius: var(--radius-sm);
@@ -150,16 +160,16 @@ button {
 }
 
 .section-tint {
-  background: var(--indigo-tint);
+  background: var(--primary-tint);
 }
 
 .section-dark {
-  background: var(--indigo-deep);
+  background: var(--primary-deep);
   color: var(--paper);
 }
 
 .section-dark .kicker {
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .section-dark .lede {
@@ -172,17 +182,17 @@ button {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   letter-spacing: 0.02em;
-  color: var(--indigo);
+  color: var(--primary);
   margin-bottom: 0.9rem;
 }
 
 .kicker::before {
   content: '// ';
-  color: var(--saffron-deep);
+  color: var(--accent-text);
 }
 
 .section-dark .kicker::before {
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .lede {
@@ -199,13 +209,13 @@ button {
   margin-top: 1rem;
 }
 
-/* Highlight a phrase in saffron */
+/* Highlight a phrase in the accent colour */
 .mark {
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .mark-under {
-  background: linear-gradient(transparent 62%, rgba(244, 165, 28, 0.45) 62%);
+  background: linear-gradient(transparent 62%, rgba(var(--accent-rgb), 0.45) 62%);
   padding: 0 0.1em;
 }
 
@@ -237,12 +247,12 @@ button {
 }
 
 .btn-primary {
-  background: var(--saffron);
+  background: var(--accent);
   color: var(--ink);
 }
 
 .btn-primary:hover {
-  background: var(--saffron-hover);
+  background: var(--accent-hover);
 }
 
 .btn-outline {
@@ -252,8 +262,8 @@ button {
 }
 
 .btn-outline:hover {
-  border-color: var(--indigo);
-  color: var(--indigo);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .section-dark .btn-outline,
@@ -264,8 +274,8 @@ button {
 
 .section-dark .btn-outline:hover,
 .hero .btn-outline:hover {
-  border-color: var(--saffron);
-  color: var(--saffron);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .btn-row {
@@ -277,22 +287,22 @@ button {
 
 /* Text links */
 .text-link {
-  color: var(--indigo);
+  color: var(--primary);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(61, 43, 153, 0.35);
+  text-decoration-color: rgba(var(--primary-rgb), 0.35);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
   transition: text-decoration-color 0.15s ease;
 }
 
 .text-link:hover {
-  text-decoration-color: var(--saffron);
+  text-decoration-color: var(--accent);
 }
 
 .section-dark .text-link {
-  color: var(--saffron);
-  text-decoration-color: rgba(244, 165, 28, 0.45);
+  color: var(--accent);
+  text-decoration-color: rgba(var(--accent-rgb), 0.45);
 }
 
 /* Small mono tag */
@@ -302,8 +312,8 @@ button {
   font-size: 0.75rem;
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
-  background: var(--indigo-tint);
-  color: var(--indigo);
+  background: var(--primary-tint);
+  color: var(--primary);
 }
 
 .tag-draft {
@@ -331,7 +341,7 @@ button {
   width: 0.7rem;
   height: 0.7rem;
   border-radius: 2px;
-  background: var(--saffron);
+  background: var(--accent);
 }
 
 .visually-hidden {

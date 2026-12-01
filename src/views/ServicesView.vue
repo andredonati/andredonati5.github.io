@@ -125,14 +125,14 @@ const steps = [
 }
 
 .service.entry {
-  border: 2px solid var(--indigo);
-  box-shadow: 8px 8px 0 var(--saffron);
+  border: 2px solid var(--primary);
+  box-shadow: 8px 8px 0 var(--accent);
 }
 
 .num {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--indigo);
+  color: var(--primary);
 }
 
 .service-name {
@@ -147,7 +147,7 @@ const steps = [
 }
 
 .start {
-  background: var(--saffron);
+  background: var(--accent);
   color: var(--ink);
 }
 
@@ -187,7 +187,7 @@ const steps = [
   width: 2.2rem;
   height: 2.2rem;
   border-radius: 50%;
-  background: var(--indigo);
+  background: var(--primary);
   color: var(--paper);
   font-family: var(--font-mono);
   margin-bottom: 0.9rem;

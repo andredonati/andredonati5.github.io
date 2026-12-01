@@ -148,7 +148,7 @@ const offPlate = [
 
 <style scoped>
 .hero {
-  background: var(--indigo-deep);
+  background: var(--primary-deep);
   color: var(--paper);
   padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3.5rem, 8vw, 6rem);
   position: relative;
@@ -180,7 +180,7 @@ const offPlate = [
 }
 
 .hero .kicker::before {
-  color: var(--saffron);
+  color: var(--accent);
 }
 
 .hero h1 {
@@ -208,7 +208,7 @@ const offPlate = [
 
 .plate-title {
   font-size: 0.8rem;
-  color: var(--saffron);
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 
@@ -232,7 +232,7 @@ const offPlate = [
 
 .check {
   color: var(--ink);
-  background: var(--saffron);
+  background: var(--accent);
   border-radius: 4px;
   width: 1.3rem;
   height: 1.3rem;
@@ -261,19 +261,19 @@ const offPlate = [
 .service {
   background: var(--white);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--indigo);
+  border-top: 4px solid var(--primary);
   border-radius: var(--radius);
   padding: 1.75rem;
 }
 
 .service:nth-child(2) {
-  border-top-color: var(--saffron);
+  border-top-color: var(--accent);
 }
 
 .num {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--indigo);
+  color: var(--primary);
 }
 
 .service h3 {
@@ -297,7 +297,7 @@ const offPlate = [
 
 .photo img {
   border-radius: var(--radius);
-  box-shadow: 14px 14px 0 var(--saffron);
+  box-shadow: 14px 14px 0 var(--accent);
   width: 100%;
 }
 
