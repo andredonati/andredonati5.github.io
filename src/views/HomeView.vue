@@ -231,7 +231,7 @@ const offPlate = [
 }
 
 .check {
-  color: var(--ink);
+  color: var(--on-accent);
   background: var(--accent);
   border-radius: 4px;
   width: 1.3rem;
