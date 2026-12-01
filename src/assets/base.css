@@ -1,42 +1,33 @@
-/* Design tokens — technical-editorial direction, per pipeline/design-spec.md v3 */
+/* Design tokens: technical-editorial base (ink on paper, mono labels)
+   with a richer indigo + saffron palette. */
 :root {
-  /* Ink / paper base */
-  --ink: #14121a;
-  --paper: #faf9f6;
-  --paper-mute: #f0eee8;
+  --ink: #17142b;
+  --ink-soft: #4a4660;
+  --paper: #fbfaf6;
+  --paper-warm: #fdf3dc;
+  --white: #ffffff;
 
-  /* Single cool accent, kept from the existing brand */
-  --indigo: #372772;
-  --indigo-deep: #241a4d;
+  --indigo: #3d2b99;
+  --indigo-deep: #221858;
+  --indigo-tint: #eeebfb;
 
-  /* Structural */
-  --line: rgba(20, 18, 26, 0.12);
-  --line-strong: rgba(20, 18, 26, 0.22);
-  --mono-accent: #5a5445;
+  --saffron: #f4a51c;
+  --saffron-hover: #ffb93d;
+  --saffron-deep: #8a5300; /* saffron for text on light backgrounds (AA) */
 
-  /* Warm accent — interactive/human moments only (hover, focus, cursor) */
-  --warm-accent: #71863d;
-  --warm-accent-deep: #566530;
+  --line: rgba(23, 20, 43, 0.12);
+  --line-strong: rgba(23, 20, 43, 0.24);
+  --line-on-dark: rgba(251, 250, 246, 0.18);
 
-  /* Feedback */
   --error: #a8402b;
 
-  /* Type */
-  --font-display: 'Space Grotesk', 'Inter Tight', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --font-body:
-    'Inter',
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
-  --font-brasika: 'Brasika', Garamond, serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  /* Radius: sharp for data/technical content, warmer for narrative/human content */
-  --radius-sharp: 4px;
-  --radius-warm: 9px;
-
-  --content-max: 1180px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --content-max: 1160px;
 }
 
 *,
@@ -44,30 +35,31 @@
 *::after {
   box-sizing: border-box;
   margin: 0;
-  font-weight: normal;
-}
-
-@font-face {
-  font-family: 'Brasika';
-  src:
-    url('/fonts/Brasika.woff2') format('woff2'),
-    url('/fonts/Brasika.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 
 body {
   min-height: 100vh;
   color: var(--ink);
   background: var(--paper);
-  line-height: 1.6;
+  line-height: 1.65;
   font-family: var(--font-body);
-  font-size: 16.5px;
+  font-size: 17px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -76,13 +68,35 @@ body {
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
+h4 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 a {
@@ -93,65 +107,142 @@ button {
   font-family: inherit;
 }
 
-/* Section kicker — monospace structural label, e.g. "// 02 — experience" */
-.kicker {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.03em;
-  color: var(--mono-accent);
-  margin-bottom: 0.75rem;
-}
-
-/* Hairline rule utility */
-.hr {
-  border: none;
-  border-top: 1px solid var(--line);
-  margin: 0;
-}
-
-/* Narrative sections get a slightly warmer, rounded-cap rule */
-.hr-warm {
-  border: none;
-  border-top: 1.5px solid var(--line);
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 3px;
   border-radius: 2px;
-  margin: 0;
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1000;
+  background: var(--saffron);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Layout */
 .wrap {
   max-width: var(--content-max);
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-/* Buttons: flat/rectangular-to-minimally-rounded, no drop shadow */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  padding: 0.85rem 1.6rem;
-  border-radius: var(--radius-warm);
-  text-decoration: none;
-  border: 1px solid var(--ink);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-  cursor: pointer;
+.narrow {
+  max-width: 760px;
 }
 
-.btn-primary {
-  background: var(--ink);
+.section {
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+}
+
+.section-warm {
+  background: var(--paper-warm);
+}
+
+.section-tint {
+  background: var(--indigo-tint);
+}
+
+.section-dark {
+  background: var(--indigo-deep);
   color: var(--paper);
 }
 
-.btn-primary:hover,
-.btn-primary:focus-visible {
-  background: var(--warm-accent);
-  border-color: var(--warm-accent);
+.section-dark .kicker {
+  color: var(--saffron);
+}
+
+.section-dark .lede {
+  color: rgba(251, 250, 246, 0.82);
+}
+
+/* Mono section label, e.g. "// what I do" */
+.kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--indigo);
+  margin-bottom: 0.9rem;
+}
+
+.kicker::before {
+  content: '// ';
+  color: var(--saffron-deep);
+}
+
+.section-dark .kicker::before {
+  color: var(--saffron);
+}
+
+.lede {
+  font-size: clamp(1.08rem, 1.6vw, 1.22rem);
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.section-head {
+  margin-bottom: 2.5rem;
+}
+
+.section-head .lede {
+  margin-top: 1rem;
+}
+
+/* Highlight a phrase in saffron */
+.mark {
+  color: var(--saffron);
+}
+
+.mark-under {
+  background: linear-gradient(transparent 62%, rgba(244, 165, 28, 0.45) 62%);
+  padding: 0 0.1em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  padding: 0.95rem 1.5rem;
+  min-height: 48px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--saffron);
   color: var(--ink);
+}
+
+.btn-primary:hover {
+  background: var(--saffron-hover);
 }
 
 .btn-outline {
@@ -160,44 +251,100 @@ button {
   border-color: var(--line-strong);
 }
 
-.btn-outline:hover,
-.btn-outline:focus-visible {
-  border-color: var(--warm-accent);
-  color: var(--warm-accent-deep);
+.btn-outline:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
 }
 
-/* Inline text links get a warm-accent underline transition on hover, per Section 1 */
+.section-dark .btn-outline,
+.hero .btn-outline {
+  color: var(--paper);
+  border-color: var(--line-on-dark);
+}
+
+.section-dark .btn-outline:hover,
+.hero .btn-outline:hover {
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+/* Text links */
 .text-link {
-  color: var(--ink);
+  color: var(--indigo);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+  text-decoration-color: rgba(61, 43, 153, 0.35);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
 }
 
-.text-link:hover,
-.text-link:focus-visible {
-  color: var(--warm-accent-deep);
-  text-decoration-color: var(--warm-accent);
+.text-link:hover {
+  text-decoration-color: var(--saffron);
 }
 
-:focus-visible {
-  outline: 2px solid var(--warm-accent);
-  outline-offset: 2px;
+.section-dark .text-link {
+  color: var(--saffron);
+  text-decoration-color: rgba(244, 165, 28, 0.45);
 }
 
-/* Page-level fade transition between routes */
-.route-fade-enter-active,
-.route-fade-leave-active {
-  transition: opacity 0.35s ease;
+/* Small mono tag */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--indigo-tint);
+  color: var(--indigo);
 }
-.route-fade-enter-from,
-.route-fade-leave-to {
-  opacity: 0;
+
+.tag-draft {
+  background: #ffe1d6;
+  color: var(--error);
+}
+
+.tick-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.tick-list li {
+  position: relative;
+  padding-left: 1.7rem;
+}
+
+.tick-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  background: var(--saffron);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 @media (max-width: 720px) {
   body {
-    font-size: 16px;
+    font-size: 16.5px;
   }
 }

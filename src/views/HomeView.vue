@@ -1,202 +1,332 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import TypewriterIntro from '@/components/TypewriterIntro.vue'
-import ClientLogoWall from '@/components/ClientLogoWall.vue'
-import { capabilities } from '@/data/content'
+import { site } from '@/data/site'
+import { services } from '@/data/services'
+import { publishedCaseStudies } from '@/data/caseStudies'
+import { usePageMeta } from '@/composables/usePageMeta'
+import CaseStudyCard from '@/components/CaseStudyCard.vue'
+import CtaBand from '@/components/CtaBand.vue'
 
-const INTRO_FLAG = 'introPlayed'
-const showIntro = ref(false)
-
-onMounted(() => {
-  if (!sessionStorage.getItem(INTRO_FLAG)) {
-    showIntro.value = true
-  }
+usePageMeta({
+  title: 'Donati Designs | Websites & technology for small business',
+  description:
+    'Website redesigns, admin automation and tech support for established small businesses, from Sydney-based engineer Andrea Donati. Book a free 20-minute call.',
+  path: '/',
 })
 
-function onIntroComplete() {
-  sessionStorage.setItem(INTRO_FLAG, '1')
-  showIntro.value = false
-}
+const featuredServices = services.filter((s) =>
+  ['website', 'automation', 'integration'].includes(s.id)
+)
+const featured = publishedCaseStudies[0]
 
-const featured = capabilities.slice(0, 3)
+const offPlate = [
+  'A website that works on every phone',
+  'Enquiries answered while you’re busy',
+  'Bookings that land in your calendar',
+  'No more typing the same thing twice',
+  'One person to call when tech breaks',
+]
 </script>
 
 <template>
-  <div class="home-view-root">
-    <TypewriterIntro v-if="showIntro" @complete="onIntroComplete" />
-
-    <div class="home-page">
-      <section class="hero wrap">
-        <h1 class="hero-heading">
-          Engineer first: I build the systems and the sites that ship.
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="kicker">Donati Designs · {{ site.location }}</span>
+        <h1 id="hero-heading">
+          You focus on running your business.
+          <span class="mark">I’ll take care of the technology.</span>
         </h1>
-        <p class="hero-subtext">
-          I've architected and shipped enterprise platforms solo, led Android development for
-          Fortune 500 clients, and bring that same rigor to small businesses who need something
-          built, fixed, or finished.
+        <p class="lede">
+          I’m Andrea Donati, a software engineer who redesigns websites for established small
+          businesses, then helps owners get hours back from the admin around them: enquiries,
+          bookings, invoices and the tools in between.
         </p>
-        <div class="hero-ctas">
-          <RouterLink to="/contact" class="btn btn-primary">Something to build or fix</RouterLink>
-          <RouterLink to="/experience" class="btn btn-outline">Evaluating me professionally</RouterLink>
+        <div class="btn-row">
+          <RouterLink to="/book" class="btn btn-primary">{{ site.ctaLabel }}</RouterLink>
+          <RouterLink to="/work" class="btn btn-outline">See my work</RouterLink>
         </div>
-      </section>
-
-      <section class="wrap proof-strip">
-        <p class="proof-line">
-          <span class="proof-company">TBWA</span> — solo platform rebuild, 8 months against a
-          12-month target
+        <p class="reassure">
+          No sales pitch. Just a chat about your business and whether I can help.
         </p>
-        <p class="proof-line">
-          <span class="proof-company">Credera</span>: Android lead for Fortune 500 clients
-          (Mercedes-Benz, NRG Energy)
-        </p>
-      </section>
+      </div>
 
-      <hr class="hr-warm wrap" />
-
-      <section class="wrap about-preview">
-        <h2 class="kicker">// 01 — who I am</h2>
-        <p>
-          A software engineer first, whose applied specialty happens to include small-business web
-          and technical work: one engineer whose craft transfers directly across both worlds.
-        </p>
-        <RouterLink to="/about" class="text-link">More about me →</RouterLink>
-      </section>
-
-      <section class="wrap capability-preview">
-        <h2 class="kicker">// 02 — what I do</h2>
-        <ol class="capability-list">
-          <li v-for="item in featured" :key="item.number" class="capability-entry">
-            <span class="capability-number">{{ item.number }}</span>
-            <div>
-              <h3>{{ item.title }}</h3>
-              <p>{{ item.body }}</p>
-            </div>
+      <aside class="plate" aria-label="What I can take off your plate">
+        <p class="plate-title">what I take off your plate</p>
+        <ul>
+          <li v-for="item in offPlate" :key="item">
+            <span class="check" aria-hidden="true">✓</span>{{ item }}
           </li>
-        </ol>
-        <RouterLink to="/work" class="text-link">See the full list →</RouterLink>
-      </section>
-
-      <hr class="hr wrap" />
-
-      <section class="wrap">
-        <ClientLogoWall variant="light" />
-      </section>
-
-      <section class="wrap final-cta">
-        <h2>Have something to build?</h2>
-        <RouterLink to="/contact" class="btn btn-primary">Start a conversation</RouterLink>
-      </section>
+        </ul>
+      </aside>
     </div>
-  </div>
+  </section>
+
+  <section class="section section-warm" aria-labelledby="referral-heading">
+    <div class="wrap referral">
+      <h2 id="referral-heading">
+        Your customers recommend you.
+        <span class="mark-under">Make sure what they find online does too.</span>
+      </h2>
+      <p class="lede">
+        Most businesses I work with have been around for years and grow by word of mouth. But a
+        referred customer still looks you up before they visit, call or spend. If your site is
+        dated, slow or hard to use on a phone, that warm lead goes cold. I fix that first, then help
+        with the busywork behind it.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">what I do</span>
+        <h2 id="services-heading">Practical technology, explained in plain English.</h2>
+      </div>
+      <ol class="service-grid">
+        <li v-for="(s, i) in featuredServices" :key="s.id" class="service">
+          <span class="num">0{{ i + 1 }}</span>
+          <h3>{{ s.outcome }}</h3>
+          <p>{{ s.body }}</p>
+        </li>
+      </ol>
+      <p class="after-grid">
+        <RouterLink to="/services" class="text-link"
+          >All services, including tech reviews and ongoing support →</RouterLink
+        >
+      </p>
+    </div>
+  </section>
+
+  <section v-if="featured" class="section section-tint" aria-labelledby="work-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">recent work</span>
+        <h2 id="work-heading">Real businesses, real results.</h2>
+      </div>
+      <CaseStudyCard :study="featured" featured />
+      <p class="after-grid">
+        <RouterLink to="/work" class="text-link">See all work →</RouterLink>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about-heading">
+    <div class="wrap about">
+      <picture class="photo">
+        <source
+          srcset="/images/andrea-480.webp 480w, /images/andrea-800.webp 800w"
+          sizes="(max-width: 760px) 70vw, 360px"
+          type="image/webp"
+        />
+        <img
+          src="/images/andrea-480.webp"
+          alt="Andrea Donati, smiling"
+          width="480"
+          height="600"
+          loading="lazy"
+        />
+      </picture>
+      <div>
+        <span class="kicker">who you’ll work with</span>
+        <h2 id="about-heading">Enterprise-grade thinking, at small-business pace.</h2>
+        <p class="lede">
+          I’ve spent years as a consultant and software engineer on large projects, including
+          leading a team of four developers at Credera on work for Fortune 500 companies. Now I
+          bring that same care to independent businesses. You deal with me directly, and I explain
+          everything in plain English (or Spanish).
+        </p>
+        <p class="after-grid">
+          <RouterLink to="/about" class="text-link">More about me →</RouterLink>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
 </template>
 
 <style scoped>
-.home-page {
-  color: var(--ink);
-}
-
 .hero {
-  padding: 5rem 1.5rem 3rem;
-  max-width: 46rem;
-  margin: 0 auto;
+  background: var(--indigo-deep);
+  color: var(--paper);
+  padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3.5rem, 8vw, 6rem);
+  position: relative;
+  overflow: hidden;
 }
 
-.hero-heading {
-  font-size: clamp(2.1rem, 5vw, 3.25rem);
-  margin-bottom: 1.25rem;
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(251, 250, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(251, 250, 246, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 80% 20%, #000 0%, transparent 70%);
+  pointer-events: none;
 }
 
-.hero-subtext {
-  font-size: 1.15rem;
-  line-height: 1.7;
-  color: var(--mono-accent);
-  margin-bottom: 2.25rem;
-  max-width: 42rem;
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 3rem;
+  align-items: center;
 }
 
-.hero-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+.hero .kicker {
+  color: rgba(251, 250, 246, 0.8);
 }
 
-.proof-strip {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 0 1.5rem 3.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.hero .kicker::before {
+  color: var(--saffron);
 }
 
-.proof-line {
-  font-family: var(--font-mono);
+.hero h1 {
+  margin-bottom: 1.5rem;
+}
+
+.hero .lede {
+  color: rgba(251, 250, 246, 0.85);
+  margin-bottom: 2rem;
+}
+
+.reassure {
+  margin-top: 1rem;
   font-size: 0.92rem;
-  color: var(--mono-accent);
+  color: rgba(251, 250, 246, 0.72);
 }
 
-.proof-company {
-  color: var(--ink);
-  font-weight: 500;
+.plate {
+  background: rgba(251, 250, 246, 0.06);
+  border: 1px solid var(--line-on-dark);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  font-family: var(--font-mono);
 }
 
-.about-preview,
-.capability-preview {
-  padding: 3.5rem 1.5rem;
-  max-width: 46rem;
-  margin: 0 auto;
+.plate-title {
+  font-size: 0.8rem;
+  color: var(--saffron);
+  margin-bottom: 1rem;
 }
 
-.about-preview p {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  margin-bottom: 1.25rem;
+.plate-title::before {
+  content: '// ';
 }
 
-.capability-list {
+.plate ul {
   list-style: none;
   padding: 0;
-  margin: 1.5rem 0 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  display: grid;
+  gap: 0.85rem;
+  font-size: 0.92rem;
 }
 
-.capability-entry {
+.plate li {
   display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+
+.check {
+  color: var(--ink);
+  background: var(--saffron);
+  border-radius: 4px;
+  width: 1.3rem;
+  height: 1.3rem;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  transform: translateY(0.15rem);
+}
+
+.referral {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.service-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
 }
 
-.capability-number {
+.service {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--indigo);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.service:nth-child(2) {
+  border-top-color: var(--saffron);
+}
+
+.num {
   font-family: var(--font-mono);
+  font-size: 0.85rem;
   color: var(--indigo);
-  font-size: 0.95rem;
-  padding-top: 0.2rem;
-  flex-shrink: 0;
 }
 
-.capability-entry h3 {
-  font-size: 1.2rem;
-  margin-bottom: 0.4rem;
+.service h3 {
+  margin: 0.6rem 0 0.75rem;
 }
 
-.capability-entry p {
-  color: var(--mono-accent);
-  line-height: 1.65;
+.service p {
+  color: var(--ink-soft);
 }
 
-.final-cta {
-  text-align: center;
-  padding: 4rem 1.5rem 5rem;
-  display: flex;
-  flex-direction: column;
+.after-grid {
+  margin-top: 1.75rem;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
-  gap: 1.5rem;
 }
 
-.final-cta h2 {
-  font-size: 1.9rem;
+.photo img {
+  border-radius: var(--radius);
+  box-shadow: 14px 14px 0 var(--saffron);
+  width: 100%;
+}
+
+.about h2 {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .referral {
+    grid-template-columns: 1fr;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .photo {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero .btn {
+    width: 100%;
+  }
 }
 </style>

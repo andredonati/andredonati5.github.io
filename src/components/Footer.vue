@@ -1,104 +1,103 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import { site } from '@/data/site'
 
 defineOptions({ name: 'SiteFooter' })
 
-const links = [
-  { to: '/about', label: 'About' },
-  { to: '/work', label: 'Work' },
-  { to: '/experience', label: 'Experience' },
-  { to: '/contact', label: 'Contact' },
-]
+const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="footer-wrapper">
-    <div class="wrap footer-content">
-      <div class="footer-top">
-        <div>
-          <p class="footer-name">Andrea Donati</p>
-          <p class="footer-sub">Small-business web &amp; technical work under Donati Designs</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">
+          <p class="name">Donati Designs<span class="dot">.</span></p>
+          <p class="sub">{{ site.descriptor }}</p>
+          <p class="where">{{ site.location }} · {{ site.serves }}</p>
         </div>
-        <nav class="footer-links">
-          <RouterLink v-for="link in links" :key="link.to" :to="link.to" class="footer-link">
-            {{ link.label }}
-          </RouterLink>
+
+        <nav class="links" aria-label="Footer">
+          <RouterLink to="/work">Work</RouterLink>
+          <RouterLink to="/services">Services</RouterLink>
+          <RouterLink to="/about">About</RouterLink>
+          <RouterLink to="/book">Book a call</RouterLink>
+          <RouterLink to="/privacy">Privacy</RouterLink>
         </nav>
       </div>
 
-      <hr class="hr" />
-
-      <div class="footer-bottom">
-        <p class="footer-text">© {{ new Date().getFullYear() }} Andrea Donati.</p>
-        <p class="footer-contact">andydonati55@gmail.com</p>
+      <div class="bottom">
+        <p>© {{ year }} Andrea Donati, trading as Donati Designs</p>
+        <a :href="`mailto:${site.email}`">{{ site.email }}</a>
       </div>
     </div>
   </footer>
 </template>
 
 <style scoped>
-.footer-wrapper {
+.site-footer {
   background: var(--ink);
   color: var(--paper);
-  padding: 3rem 0 2rem;
+  padding: 3.5rem 0 2rem;
 }
 
-.footer-content .hr {
-  border-top-color: rgba(250, 249, 246, 0.16);
-  margin: 2rem 0 1.5rem;
-}
-
-.footer-top {
+.top {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line-on-dark);
 }
 
-.footer-name {
+.name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
 }
 
-.footer-sub {
-  font-family: var(--font-brasika);
-  font-size: 0.9rem;
-  color: var(--paper-mute);
-  margin-top: 0.35rem;
-  opacity: 0.8;
+.dot {
+  color: var(--saffron);
 }
 
-.footer-links {
+.sub,
+.where {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: rgba(251, 250, 246, 0.72);
+  margin-top: 0.3rem;
+}
+
+.links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 0.4rem 1.6rem;
   align-items: flex-start;
 }
 
-.footer-link {
+.links a,
+.bottom a {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--paper);
+  font-size: 0.88rem;
   text-decoration: none;
+  padding: 0.3rem 0;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.footer-link:hover,
-.footer-link:focus-visible {
-  border-color: var(--warm-accent);
-  color: var(--warm-accent);
+.links a:hover,
+.bottom a:hover {
+  color: var(--saffron);
+  border-color: var(--saffron);
 }
 
-.footer-bottom {
+.bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--paper-mute);
-  opacity: 0.75;
+  color: rgba(251, 250, 246, 0.72);
 }
 </style>

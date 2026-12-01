@@ -1,201 +1,225 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { ref, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+import { site } from '@/data/site'
 
-const menuOpen = ref(false)
+const open = ref(false)
+const route = useRoute()
+
+watch(
+  () => route.fullPath,
+  () => (open.value = false)
+)
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
   { to: '/work', label: 'Work' },
-  { to: '/experience', label: 'Experience' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/services', label: 'Services' },
+  { to: '/about', label: 'About' },
 ]
-
-function closeMenu() {
-  menuOpen.value = false
-}
 </script>
 
 <template>
-  <header class="header-wrapper">
-    <div class="header-content wrap">
-      <RouterLink to="/" class="wordmark" @click="closeMenu">
-        <span class="wordmark-primary">Andrea Donati</span>
-        <span class="wordmark-sub">Donati Designs</span>
+  <header class="site-header">
+    <div class="wrap bar">
+      <RouterLink to="/" class="wordmark">
+        <span class="wordmark-name">Donati Designs<span class="dot">.</span></span>
+        <span class="wordmark-sub">{{ site.descriptor }}</span>
       </RouterLink>
 
-      <nav class="nav-links desktop-only" aria-label="Primary">
-        <RouterLink v-for="link in links" :key="link.to" :to="link.to" class="nav-link">
-          {{ link.label }}
-        </RouterLink>
+      <nav class="nav" aria-label="Main">
+        <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="nav-link">{{
+          l.label
+        }}</RouterLink>
+        <RouterLink to="/book" class="btn btn-primary nav-cta">Book a call</RouterLink>
       </nav>
 
       <button
-        class="menu-button"
-        :aria-expanded="menuOpen"
-        aria-label="Toggle navigation menu"
-        @click="menuOpen = true"
+        type="button"
+        class="menu-toggle"
+        :aria-expanded="open"
+        aria-controls="mobile-nav"
+        @click="open = !open"
       >
-        &#9776;
+        <span class="visually-hidden">Menu</span>
+        <span class="burger" :class="{ open }" aria-hidden="true"><span></span></span>
       </button>
     </div>
 
-    <div class="mobile-menu" :class="{ open: menuOpen }" :inert="!menuOpen">
-      <button class="close-button" aria-label="Close navigation menu" @click="closeMenu">
-        &times;
-      </button>
-      <nav class="mobile-nav" aria-label="Mobile" :aria-hidden="!menuOpen">
-        <RouterLink
-          v-for="link in links"
-          :key="link.to"
-          :to="link.to"
-          class="nav-link"
-          @click="closeMenu"
-        >
-          {{ link.label }}
-        </RouterLink>
-      </nav>
-    </div>
+    <nav id="mobile-nav" class="mobile-nav" :class="{ open }" aria-label="Mobile">
+      <div class="wrap">
+        <RouterLink v-for="l in links" :key="l.to" :to="l.to" class="mobile-link">{{
+          l.label
+        }}</RouterLink>
+        <RouterLink to="/book" class="btn btn-primary mobile-cta">{{ site.ctaLabel }}</RouterLink>
+      </div>
+    </nav>
   </header>
 </template>
 
 <style scoped>
-.header-wrapper {
-  background-color: var(--paper);
-  width: 100%;
-  position: fixed;
+.site-header {
+  position: sticky;
   top: 0;
   z-index: 900;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
-}
-
-/* A hairline appears once there's content to scroll past — approximated with a
-   persistent low-opacity line so it reads consistently without JS scroll tracking. */
-.header-wrapper::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  background: rgba(251, 250, 246, 0.94);
+  backdrop-filter: saturate(160%) blur(8px);
   border-bottom: 1px solid var(--line);
 }
 
-.header-content {
-  padding-top: 1.1rem;
-  padding-bottom: 1.1rem;
+.bar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  position: relative;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 72px;
 }
 
 .wordmark {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
   text-decoration: none;
-  color: var(--ink);
+  line-height: 1.15;
 }
 
-.wordmark-primary {
+.wordmark-name {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.3rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  color: var(--indigo-deep);
+}
+
+.dot {
+  color: var(--saffron);
 }
 
 .wordmark-sub {
-  font-family: var(--font-brasika);
-  font-size: 0.8rem;
-  color: var(--mono-accent);
-  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-soft);
 }
 
-.nav-links {
+.nav {
   display: flex;
-  gap: 2rem;
   align-items: center;
+  gap: 1.9rem;
 }
 
 .nav-link {
-  color: var(--ink);
-  text-decoration: none;
   font-family: var(--font-mono);
-  font-size: 0.92rem;
-  position: relative;
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease;
 }
 
 .nav-link:hover,
-.nav-link:focus-visible {
-  border-color: var(--warm-accent);
+.nav-link.router-link-active {
+  border-color: var(--saffron);
 }
 
-.nav-link.router-link-exact-active {
-  border-color: var(--indigo);
+.nav-cta {
+  min-height: 42px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
 }
 
-.menu-button {
+.menu-toggle {
   display: none;
-  font-size: 1.5rem;
+  width: 48px;
+  height: 48px;
   background: none;
   border: none;
-  color: var(--ink);
   cursor: pointer;
+  border-radius: var(--radius-sm);
 }
 
-.mobile-menu {
-  position: fixed;
-  inset: 0;
-  background: var(--paper);
-  padding: 2rem 1.5rem;
-  transform: translateX(100%);
-  transition: transform 0.3s ease;
-  z-index: 950;
-  border-radius: var(--radius-warm) 0 0 var(--radius-warm);
+.burger,
+.burger span,
+.burger::before,
+.burger::after {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  margin: 0 auto;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.mobile-menu.open {
-  transform: translateX(0);
+.burger {
+  position: relative;
+  background: transparent;
 }
 
-.close-button {
-  background: none;
-  border: none;
-  font-size: 2rem;
-  color: var(--ink);
-  cursor: pointer;
-  margin-bottom: 2rem;
+.burger span {
+  position: absolute;
+}
+
+.burger::before,
+.burger::after {
+  content: '';
+  position: absolute;
+}
+
+.burger::before {
+  top: -7px;
+}
+
+.burger::after {
+  top: 7px;
+}
+
+.burger.open span {
+  opacity: 0;
+}
+
+.burger.open::before {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger.open::after {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 .mobile-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
+  display: none;
 }
 
-.mobile-nav .nav-link {
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
-  border: none;
-}
-
-.mobile-nav .nav-link.router-link-exact-active {
-  color: var(--indigo);
-}
-
-@media (max-width: 780px) {
-  .nav-links {
+@media (max-width: 820px) {
+  .nav {
     display: none;
   }
 
-  .menu-button {
+  .menu-toggle {
     display: block;
+  }
+
+  .mobile-nav.open {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding: 0.5rem 0 1.5rem;
+  }
+
+  .mobile-link {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-decoration: none;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-link.router-link-active {
+    color: var(--indigo);
+  }
+
+  .mobile-cta {
+    margin-top: 1.25rem;
+    width: 100%;
   }
 }
 </style>
