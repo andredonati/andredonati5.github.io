@@ -91,7 +91,16 @@ export const caseStudies: CaseStudy[] = [
       'Added clear ordering links for each location',
       'Responsive layouts that work properly on phones',
     ],
-    results: [],
+    // Public data from Google PageSpeed Insights, checked 1 Dec 2026. Field data is the
+    // Chrome UX Report (real visitors, 28 days). The archive shows the new design live by
+    // Mar 2023 (old design last seen Nov 2022). Confirm the launch date with Andrea.
+    results: [
+      { value: 'Passed', label: 'Google Core Web Vitals on mobile, real visitors' },
+      { value: '1.1s', label: 'main content loads on phones (LCP)' },
+      { value: '100', label: 'Google Lighthouse SEO score' },
+    ],
+    resultsNote:
+      'Speed figures are Google’s own measurements from real visitors on phones (Chrome UX Report, 28 days to 1 Dec 2026).',
     liveUrl: 'https://www.stpetebagelco.com/',
   },
 ]
