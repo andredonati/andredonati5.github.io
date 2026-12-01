@@ -1,44 +1,46 @@
+/* ── Palette ──────────────────────────────────────────────────────────────
+   Swap colours here. "primary" = the deep brand colour (hero, footer bands),
+   "accent" = buttons and highlights. The *-rgb values must match their hex. */
 :root {
-  /* White variants — keep as-is */
-  --vt-c-white: #ffffff;
-  --vt-c-white-soft: #f8f8f8;
-  --vt-c-white-mute: #f2f2f2;
+  --ink: #17142b;
+  --ink-soft: #4a4660;
+  --paper: #fbfaf6;
+  --paper-warm: var(--highlight-tint);
+  --white: #ffffff;
 
-  /* Black variants — keep as-is */
-  --vt-c-black: #181818;
-  --vt-c-black-soft: #222222;
-  --vt-c-black-mute: #282828;
+  /* Purple */
+  --primary: #3d2b99;
+  --primary-rgb: 61, 43, 153;
+  --primary-deep: #221858;
+  --primary-deep-rgb: 34, 24, 88;
+  --primary-tint: #eeebfb;
 
-  /* Primary brand color */
-  --vt-c-indigo: #372772; /* deep purple replaces indigo */
-  --vt-c-purple: #3a2440;
+  /* Lilac */
+  --accent: #b9a8ff;
+  --accent-rgb: 185, 168, 255;
+  --accent-hover: #c9bcff;
+  --on-accent: var(--ink); /* text colour on accent buttons */
+  --accent-text: #5b45c9; /* lilac dark enough for text on light backgrounds (AA) */
 
-  /* Divider colors use subtle brand tones */
-  --vt-c-divider-light-1: rgba(128, 152, 72, 0.29); /* olive green tint */
-  --vt-c-divider-light-2: rgba(128, 152, 72, 0.12);
-  --vt-c-divider-dark-1: rgba(58, 36, 64, 0.65); /* dark plum tint */
-  --vt-c-divider-dark-2: rgba(58, 36, 64, 0.48);
+  /* Mint highlight: used sparingly (result numbers, checkmarks, small tags) */
+  --highlight: #7fdcc0;
+  --highlight-rgb: 127, 220, 192;
+  --highlight-tint: #ecf8f3;
+  --highlight-text: #1f7a5f; /* mint dark enough for text on light backgrounds (AA) */
 
-  /* Text colors */
-  --vt-c-text-light-1: #007991; /* teal as primary light text */
-  --vt-c-text-light-2: rgba(128, 152, 72, 0.66); /* olive accent for lighter text */
-  --vt-c-text-dark-1: #98dfea; /* light cyan for dark theme titles */
-  --vt-c-text-dark-2: rgba(152, 223, 234, 0.64); /* light cyan muted */
-}
+  --line: rgba(23, 20, 43, 0.12);
+  --line-strong: rgba(23, 20, 43, 0.24);
+  --line-on-dark: rgba(251, 250, 246, 0.18);
 
-/* semantic color variables for this project */
-:root {
-  --color-background: var(--vt-c-white);
-  --color-background-soft: var(--vt-c-white-soft);
-  --color-background-mute: var(--vt-c-white-mute);
+  --error: #a8402b;
 
-  --color-border: var(--vt-c-divider-light-2);
-  --color-border-hover: var(--vt-c-divider-light-1);
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --color-heading: var(--vt-c-text-light-1);
-  --color-text: var(--vt-c-text-light-1);
-
-  --section-gap: 160px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --content-max: 1160px;
 }
 
 *,
@@ -46,28 +48,31 @@
 *::after {
   box-sizing: border-box;
   margin: 0;
-  font-weight: normal;
 }
-@font-face {
-  font-family: 'Brasika';
-  src:
-    url('/fonts/Brasika.woff2') format('woff2'),
-    url('/fonts/Brasika.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 
 body {
   min-height: 100vh;
-  color: var(--color-text);
-  background: var(--color-background);
-  transition:
-    color 0.5s,
-    background-color 0.5s;
-  line-height: 1.6;
-  font-family: Garamond, serif;
-  font-size: 15px;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.65;
+  font-family: var(--font-body);
+  font-size: 17px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -76,8 +81,289 @@ body {
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-  font-family: 'Brasika', Garamond, serif;
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 5.2vw, 3.9rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.hero :focus-visible,
+.section-dark :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--accent);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1000;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Layout */
+.wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.narrow {
+  max-width: 760px;
+}
+
+.section {
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+}
+
+.section-warm {
+  background: var(--paper-warm);
+}
+
+.section-tint {
+  background: var(--primary-tint);
+}
+
+.section-dark {
+  background: var(--primary-deep);
+  color: var(--paper);
+}
+
+.section-dark .kicker {
+  color: var(--accent);
+}
+
+.section-dark .lede {
+  color: rgba(251, 250, 246, 0.82);
+}
+
+/* Mono section label, e.g. "// what I do" */
+.kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  margin-bottom: 0.9rem;
+}
+
+.kicker::before {
+  content: '// ';
+  color: var(--accent-text);
+}
+
+.section-dark .kicker::before {
+  color: var(--accent);
+}
+
+.lede {
+  font-size: clamp(1.08rem, 1.6vw, 1.22rem);
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.section-head {
+  margin-bottom: 2.5rem;
+}
+
+.section-head .lede {
+  margin-top: 1rem;
+}
+
+/* Highlight a phrase in the accent colour */
+.mark {
+  color: var(--accent);
+}
+
+.mark-under {
+  background: linear-gradient(transparent 62%, rgba(var(--highlight-rgb), 0.55) 62%);
+  padding: 0 0.1em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  padding: 0.95rem 1.5rem;
+  min-height: 48px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.section-dark .btn-outline,
+.hero .btn-outline {
+  color: var(--paper);
+  border-color: var(--line-on-dark);
+}
+
+.section-dark .btn-outline:hover,
+.hero .btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+/* Text links */
+.text-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--primary-rgb), 0.35);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.text-link:hover {
+  text-decoration-color: var(--accent);
+}
+
+.section-dark .text-link {
+  color: var(--accent);
+  text-decoration-color: rgba(var(--accent-rgb), 0.45);
+}
+
+/* Small mono tag */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--primary-tint);
+  color: var(--primary);
+}
+
+.tag-draft {
+  background: #ffe1d6;
+  color: var(--error);
+}
+
+.tick-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.tick-list li {
+  position: relative;
+  padding-left: 1.7rem;
+}
+
+.tick-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  background: var(--highlight);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 16.5px;
+  }
 }

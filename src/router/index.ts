@@ -1,46 +1,30 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
-import ContactView from '@/views/ContactView.vue'
-import AboutView from '@/views/AboutView.vue'
-import ServicesView from '@/views/ServicesView.vue'
+import type { RouteRecordRaw, RouterScrollBehavior } from 'vue-router'
+import HomeView from '@/views/HomeView.vue'
 
-const routes: Array<RouteRecordRaw> = [
+export const routes: RouteRecordRaw[] = [
+  { path: '/', name: 'home', component: HomeView },
+  { path: '/work', name: 'work', component: () => import('@/views/WorkView.vue') },
   {
-    path: '/',
-    name: 'home',
-    component: HomeView,
-    meta: { title: 'Home – Donati Designs' },
+    path: '/case-studies/:slug',
+    name: 'case-study',
+    component: () => import('@/views/CaseStudyView.vue'),
   },
+  { path: '/services', name: 'services', component: () => import('@/views/ServicesView.vue') },
+  { path: '/about', name: 'about', component: () => import('@/views/AboutView.vue') },
+  { path: '/book', name: 'book', component: () => import('@/views/BookView.vue') },
+  { path: '/privacy', name: 'privacy', component: () => import('@/views/PrivacyView.vue') },
+  // Old URLs from the previous site (static redirect pages also exist in /public for direct visits)
+  { path: '/contact', redirect: '/book' },
+  { path: '/experience', redirect: '/about' },
   {
-    path: '/about',
-    name: 'about',
-    component: AboutView,
-    meta: { title: 'About – Donati Designs' },
-  },
-  {
-    path: '/contact',
-    name: 'contact',
-    component: ContactView,
-    meta: { title: 'Contact – Donati Designs' },
-  },
-  {
-    path: '/services',
-    name: 'services',
-    component: ServicesView,
-    meta: { title: 'Services – Donati Designs' },
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: () => import('@/views/NotFoundView.vue'),
   },
 ]
 
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes,
-})
-
-// Ensure proper type for `meta.title`
-router.beforeEach((to, from, next) => {
-  const defaultTitle = 'Donati Designs'
-  document.title = (to.meta?.title as string) || defaultTitle
-  next()
-})
-
-export default router
+export const scrollBehavior: RouterScrollBehavior = (to, _from, saved) => {
+  if (saved) return saved
+  if (to.hash) return { el: to.hash }
+  return { top: 0 }
+}

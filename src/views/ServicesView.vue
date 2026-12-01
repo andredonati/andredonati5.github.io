@@ -1,528 +1,226 @@
-<template>
-  <div class="background">
-    <div class="services">
-      <section class="hero-image">
-        <div class="hero-content">
-          <h1 class="hero-heading">
-            your business is <span class="emphasized-web">great</span>, <br />
-            your <span class="emphasized-word">website</span> should
-            <span class="emphasized-word">prove</span> it
-          </h1>
-          <p class="hero-body">
-            I design strategic, conversion-focused websites for service-based small businesses ready
-            to show up online with <span class="emphasized-word">confidence</span>. Through custom
-            design, SEO, and digital strategy, I help turn your site into your hardest-working
-            asset.
-          </p>
-        </div>
-      </section>
-    </div>
+<script setup lang="ts">
+import { RouterLink } from 'vue-router'
+import { services } from '@/data/services'
+import { site } from '@/data/site'
+import { usePageMeta } from '@/composables/usePageMeta'
+import CtaBand from '@/components/CtaBand.vue'
 
-    <!-- Wave Divider 1 -->
-    <div class="section-divider double-wave">
-      <svg
-        viewBox="0 0 1440 200"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-        width="100%"
-        height="100%"
-      >
-        <defs>
-          <linearGradient id="fade-to-bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="var(--vt-c-indigo)" />
-            <stop offset="100%" stop-color="#e0c3fc" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0,40 C360,160 1080,0 1440,100 L1440,200 L0,200 Z"
-          fill="var(--vt-c-purple)"
-          opacity="0.3"
-        />
-        <path d="M0,60 C480,180 960,20 1440,120 L1440,200 L0,200 Z" fill="url(#fade-to-bg)" />
-      </svg>
-    </div>
-
-    <!-- Brand Strategy Section -->
-    <section>
-      <div class="service-wrapper" id="brand-strategy">
-        <div class="service-image">
-          <img
-            src="/src/assets/images/brand-strategy.jpeg"
-            alt="Moodboard showing branding strategy concept"
-          />
-        </div>
-        <div class="service-text">
-          <div class="service-header">
-            <span class="service-number">No. 1</span>
-            <h2 class="service-title">Brand Strategy</h2>
-          </div>
-          <p class="service-description">
-            A strong brand strategy builds a clear, consistent identity that sets you apart and
-            connects with your audience. It defines your mission, values, and voice-aligning visuals
-            and messaging to create trust, recognition, and long-term growth.
-          </p>
-          <div class="accordion" @click="toggleAccordion">
-            <div class="accordion-header">
-              <span>{{ isOpen ? '–' : '+' }}</span>
-              <h3>What’s Included</h3>
-            </div>
-            <transition name="accordion">
-              <div v-show="isOpen" class="accordion-content">
-                <p class="accordion-intro">
-                  Depending on the package, the deliverables can include:
-                </p>
-                <ul class="accordion-list">
-                  <li>Comprehensive Brand Strategy</li>
-                  <li>Brand Positioning</li>
-                  <li>Strategy-Based Brand Vision + Keywords</li>
-                  <li><strong>1</strong> Primary Logo</li>
-                  <li><strong>1</strong> Secondary Logo</li>
-                  <li>Color Palette</li>
-                  <li>Typography Selections</li>
-                  <li><strong>2</strong> Rounds of Edits</li>
-                </ul>
-              </div>
-            </transition>
-          </div>
-        </div>
-      </div>
-
-      <!-- Between A La Carte and the next section -->
-      <div class="section-divider curve-up">
-        <svg viewBox="0 0 1440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="fade-curve" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--vt-c-indigo)" />
-              <stop offset="100%" stop-color="#e0c3fc" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,100 C200,0 1240,200 1440,100 L1440,150 L0,150 Z"
-            fill="var(--vt-c-text-light-2)"
-            opacity="0.2"
-          />
-          <path d="M0,120 C200,20 1240,180 1440,120 L1440,150 L0,150 Z" fill="url(#fade-curve)" />
-        </svg>
-      </div>
-      <!-- Web Design Section -->
-      <div class="service-wrapper flipped">
-        <div class="service-text">
-          <div class="service-header">
-            <span class="service-number">No. 2</span>
-            <h2 class="service-title" id="web-design">Web Design</h2>
-          </div>
-          <p class="service-description">
-            Custom web design tailored to your brand and business goals. I focus on creating sites
-            that are not only visually compelling, but optimized for conversions, mobile
-            performance, and growth - so your site works as hard as you do.
-          </p>
-          <div class="accordion" @click="toggleAccordion2">
-            <div class="accordion-header">
-              <span>{{ isOpen2 ? '–' : '+' }}</span>
-              <h3>What’s Included</h3>
-            </div>
-            <transition name="accordion">
-              <div v-show="isOpen2" class="accordion-content">
-                <p class="accordion-intro">Depending on the scope, your site may include:</p>
-                <ul class="accordion-list">
-                  <li>Responsive Custom Website</li>
-                  <li>CRM and CMS integrations</li>
-                  <li>Analytic Tracking</li>
-                  <li>Mobile & SEO Optimization</li>
-                  <li>Social Media Integration</li>
-                  <li>SEO Optimization</li>
-                  <li>1:1 Website Training & Support</li>
-                  <li>Launch Checklist</li>
-                  <li><strong>2</strong> Rounds of Edits</li>
-                </ul>
-              </div>
-            </transition>
-          </div>
-        </div>
-        <div class="service-image">
-          <img
-            src="/src/assets/images/web-design.jpeg"
-            alt="Modern website design on desktop and mobile devices"
-          />
-        </div>
-      </div>
-
-      <div class="section-divider angled-wave">
-        <svg viewBox="0 0 1440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="fade-angle" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--vt-c-indigo)" />
-              <stop offset="100%" stop-color="#e0c3fc" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0,20 C150,80 1290,80 1440,20 L1440,150 L0,150 Z"
-            fill="var(--vt-c-purple)"
-            opacity="0.3"
-          />
-          <path d="M0,40 C200,100 1240,100 1440,40 L1440,150 L0,150 Z" fill="url(#fade-angle)" />
-        </svg>
-      </div>
-
-      <!-- A La Carte Section -->
-      <div class="service-wrapper">
-        <div class="service-image">
-          <img
-            src="/src/assets/images/Donati Designs.png"
-            alt="Donati Designs logo on brown background with laptop in view"
-          />
-        </div>
-        <div class="service-text">
-          <div class="service-header">
-            <span class="service-number">No. 3</span>
-            <h2 class="service-title" id="custom-services">A La Carte</h2>
-          </div>
-          <p class="service-description">
-            Need just one piece of the puzzle? My à la carte services are perfect for businesses
-            looking to elevate a specific touchpoint - without committing to a full package. Choose
-            exactly what you need, when you need it.
-          </p>
-          <div class="accordion" @click="toggleAccordion3">
-            <div class="accordion-header">
-              <span>{{ isOpen3 ? '–' : '+' }}</span>
-              <h3>What’s Included</h3>
-            </div>
-            <transition name="accordion">
-              <div v-show="isOpen3" class="accordion-content">
-                <p class="accordion-intro">A La Carte options may include:</p>
-                <ul class="accordion-list">
-                  <li>One-Pager Website</li>
-                  <li>Sales or Landing Page</li>
-                  <li>Website Audit + Feedback Report</li>
-                  <li>CMS or CRM implementations</li>
-                  <li>Analytics</li>
-                </ul>
-              </div>
-            </transition>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-</template>
-
-<script setup>
-import { ref, watch, onMounted, nextTick } from 'vue'
-import { useRoute } from 'vue-router'
-
-const isOpen = ref(false)
-const isOpen2 = ref(false)
-const isOpen3 = ref(false)
-
-function toggleAccordion() {
-  isOpen.value = !isOpen.value
-}
-function toggleAccordion2() {
-  isOpen2.value = !isOpen2.value
-}
-function toggleAccordion3() {
-  isOpen3.value = !isOpen3.value
-}
-
-// ⬇️ Smooth scroll to hash
-const route = useRoute()
-
-function scrollToHash(hash) {
-  if (hash) {
-    nextTick(() => {
-      const el = document.querySelector(hash)
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
-      }
-    })
-  }
-}
-
-onMounted(() => {
-  scrollToHash(route.hash)
+usePageMeta({
+  title: 'Services | Donati Designs',
+  description:
+    'Website redesigns, technology reviews, admin automation, system integrations and ongoing tech support for small businesses. Start with a free 20-minute call.',
+  path: '/services',
 })
 
-watch(
-  () => route.hash,
-  (newHash) => {
-    scrollToHash(newHash)
-  }
-)
+const steps = [
+  {
+    title: 'A free 20-minute call',
+    body: 'You tell me how things run today and what’s frustrating. I ask a lot of questions.',
+  },
+  {
+    title: 'A plan and quote in writing',
+    body: 'What I’d do, in what order, and what it costs. No jargon and no obligation.',
+  },
+  {
+    title: 'The work, with you in the loop',
+    body: 'You see progress as it happens and sign off before anything goes live.',
+  },
+  {
+    title: 'Support if you want it',
+    body: 'Stick around for updates and improvements, or take it from there yourself.',
+  },
+]
 </script>
 
+<template>
+  <section class="section page-head">
+    <div class="wrap">
+      <span class="kicker">services</span>
+      <h1>Start with the website. Then let’s fix the busywork.</h1>
+      <p class="lede">
+        Most owners come to me because their website needs work. Once it’s sorted, we often find
+        hours a week hiding in the admin around it. Every project starts with a conversation, and
+        pricing depends on what your business actually needs.
+      </p>
+    </div>
+  </section>
+
+  <section class="section list-section">
+    <div class="wrap services">
+      <article
+        v-for="(s, i) in services"
+        :id="s.id"
+        :key="s.id"
+        class="service"
+        :class="{ entry: i === 0 }"
+      >
+        <div class="head">
+          <span class="num">0{{ i + 1 }}</span>
+          <p class="service-name">
+            {{ s.title }}<span v-if="i === 0" class="tag start">where most clients start</span>
+          </p>
+          <h2>{{ s.outcome }}</h2>
+          <p class="sounds">Sounds like you? {{ s.soundsLike }}</p>
+        </div>
+        <div class="detail">
+          <p>{{ s.body }}</p>
+          <ul class="tick-list">
+            <li v-for="item in s.includes" :key="item">{{ item }}</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-warm" aria-labelledby="how-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">how it works</span>
+        <h2 id="how-heading">Simple, and you’re never left guessing.</h2>
+      </div>
+      <ol class="steps">
+        <li v-for="(st, i) in steps" :key="st.title">
+          <span class="step-num">{{ i + 1 }}</span>
+          <h3>{{ st.title }}</h3>
+          <p>{{ st.body }}</p>
+        </li>
+      </ol>
+      <div class="btn-row after">
+        <RouterLink to="/book" class="btn btn-primary">{{ site.ctaLabel }}</RouterLink>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</template>
+
 <style scoped>
-.background {
-  background: linear-gradient(to left, #e0c3fc, #8ec5fc);
-}
-.services {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-.section-divider {
-  position: relative;
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  overflow: hidden;
-  line-height: 0;
-  background: transparent;
+.page-head {
+  padding-bottom: 1rem;
 }
 
-.section-divider.double-wave {
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-  background: transparent;
-  margin-top: -5px; /* helps blend if needed */
-}
-
-.double-wave svg {
-  display: block;
-  width: 100%;
-  height: 200px;
-}
-.section-divider {
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-  background: transparent;
-  margin-top: -1px;
-}
-
-.angled-wave svg,
-.curve-up svg {
-  display: block;
-  width: 100%;
-  height: 150px;
-}
-
-.hero-image {
-  width: 100%;
-  height: 60vh;
-  /* background-color: var(--vt-c-text-light-2); muted olive green */
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 20px;
-}
-
-.hero-content {
-  text-align: center;
-  color: var(--vt-c-text-light-1);
-  padding: 2.5rem;
-  border-radius: 12px;
-  max-width: 800px;
-}
-
-.hero-heading {
-  font-size: 2.75rem;
-  font-weight: 400;
+.page-head h1 {
   margin-bottom: 1rem;
-  font-family: 'Brasika', Garamond, serif;
-  color: black; /* All text uses this except highlighted words */
+  max-width: 20ch;
 }
 
-.emphasized-word {
-  font-weight: 700;
-  font-style: italic;
-  color: var(--vt-c-indigo); /* deep purple highlight */
-}
-.emphasized-web {
-  font-style: italic;
+.list-section {
+  padding-top: 2rem;
 }
 
-.hero-body {
-  font-size: 1.2rem;
-  line-height: 1.7;
-  font-family: Garamond, serif;
-  color: black;
-  max-width: 60ch;
-  margin: 0 auto;
+.services {
+  display: grid;
+  gap: 1.25rem;
 }
 
-.service-wrapper {
+.service {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  scroll-margin-top: 90px;
+}
+
+.service.entry {
+  border: 2px solid var(--primary);
+  box-shadow: 8px 8px 0 var(--accent);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--primary);
+}
+
+.service-name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-top: 0.25rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 40px;
-  max-width: 1200px;
-  margin: 0 auto;
+  gap: 0.5rem;
   align-items: center;
 }
 
-.service-image {
-  flex: 1 1 50%;
-  max-width: 500px;
+.start {
+  background: var(--highlight);
+  color: var(--ink);
 }
 
-.service-image img {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  object-fit: cover;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+.service h2 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  margin-top: 0.75rem;
 }
 
-.service-text {
-  flex: 1 1 50%;
-  font-family: Garamond, serif;
-  color: var(--vt-c-black);
-}
-
-.service-title {
-  font-family: 'Brasika', Garamond, serif;
-  font-size: 2rem;
-  color: var(--vt-c-indigo);
-  margin-bottom: 1rem; /* was 3rem – now tighter */
-}
-
-.service-description {
-  font-size: 1.1rem;
-  line-height: 2;
-  color: var(--vt-c-black-soft);
-  margin-bottom: 1.5rem;
-}
-
-.service-link {
-  font-weight: 600;
-  color: var(--vt-c-indigo);
-  text-decoration: none;
-  border-bottom: 1px solid var(--vt-c-indigo);
-  padding-bottom: 2px;
-  transition: all 0.3s ease;
-}
-.service-header {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-  /* Removed: top: -80px; */
-}
-
-/* No. 1 styling */
-.service-number {
-  position: absolute;
-  top: -40px;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--vt-c-purple);
-  font-family: Garamond, serif;
-  letter-spacing: 1px;
-}
-
-/* Adjust for smaller screens */
-@media (max-width: 768px) {
-  .service-number {
-    position: static;
-    margin-bottom: 0.5rem;
-  }
-}
-
-.service-link:hover {
-  color: var(--vt-c-purple);
-  border-color: var(--vt-c-purple);
-}
-
-.accordion {
-  margin-top: 2rem;
-  cursor: pointer;
-  user-select: none;
-}
-
-.accordion-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: Garamond, serif;
-  color: var(--vt-c-indigo);
-  font-weight: 600;
-  font-size: 1.1rem;
-  transition: color 0.3s ease;
-}
-
-.accordion-header span {
-  font-size: 1.4rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.accordion-content {
+.sounds {
   margin-top: 1rem;
-  padding-left: 1.5rem;
-  list-style-type: disc;
-  color: var(--vt-c-black-soft);
-  line-height: 1.8;
-  font-size: 1rem;
-}
-.accordion-enter-active,
-.accordion-leave-active {
-  transition:
-    max-height 0.5s ease-out,
-    opacity 0.4s ease-out;
-  overflow: hidden;
-}
-
-.accordion-enter-from,
-.accordion-leave-to {
-  max-height: 0;
-  opacity: 0;
-}
-
-.accordion-enter-to,
-.accordion-leave-from {
-  max-height: 500px;
-  opacity: 1;
-}
-.accordion-intro {
-  margin-bottom: 1rem;
   font-style: italic;
-  color: var(--vt-c-black-soft);
+  color: var(--ink-soft);
 }
 
-.accordion-list {
-  padding-left: 1.5rem;
-  list-style-type: disc;
-  color: var(--vt-c-black-soft);
-  line-height: 2;
-  font-size: 1rem;
+.detail p {
+  margin-bottom: 1.25rem;
 }
 
-.accordion-list li strong {
-  color: var(--vt-c-indigo);
-  font-weight: 600;
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
 }
 
-/* Responsive padding for small screens */
-@media (max-width: 768px) {
-  .service-wrapper {
-    padding: 0 20px;
+.steps li {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  margin-bottom: 0.9rem;
+}
+
+.steps h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.steps p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.after {
+  margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+  .service {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
-  .hero-content {
-    padding: 2rem 1.5rem;
+  .steps {
+    grid-template-columns: 1fr 1fr;
   }
+}
 
-  .accordion-content,
-  .accordion-list {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-
-  .service-image,
-  .service-text {
-    flex: 1 1 100%;
-    max-width: 100%;
-  }
-
-  .hero-heading {
-    font-size: 2rem;
-  }
-
-  .hero-body {
-    font-size: 1rem;
+@media (max-width: 560px) {
+  .steps {
+    grid-template-columns: 1fr;
   }
 }
 </style>

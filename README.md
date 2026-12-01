@@ -1,39 +1,38 @@
-# andredonati5.github,io
+# adonati.com: Donati Designs
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3 + Vite, prerendered to static HTML with [vite-ssg](https://github.com/antfu-collective/vite-ssg) and deployed to GitHub Pages on every push to `master`.
 
-## Recommended IDE Setup
+Each page is real HTML with its own title, description and link preview, so search engines and social and email previews see the content.
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Run it
 
 ```sh
 npm install
+npm run dev      # local dev server (shows draft case studies)
+npm run build    # type-check + prerender to dist/
+npm run preview  # serve dist/ locally
 ```
 
-### Compile and Hot-Reload for Development
+## Where things live
 
-```sh
-npm run dev
-```
+| What | File |
+| --- | --- |
+| Email, booking link, location, button text | `src/data/site.ts` |
+| Case studies | `src/data/caseStudies.ts` |
+| Services | `src/data/services.ts` |
+| Colours, type, buttons | `src/assets/base.css` |
+| Page title + description | `usePageMeta(...)` at the top of each file in `src/views/` |
+| Link preview image | `public/og-image.jpg` (1200×630) |
 
-### Type-Check, Compile and Minify for Production
+## Adding a case study (about 15 minutes)
 
-```sh
-npm run build
-```
+1. Open `src/data/caseStudies.ts` and copy an existing entry.
+2. Fill in the fields. Use only real facts: no invented numbers, quotes or logos.
+3. Leave `published: false` until the client agrees to be named. Drafts show in `npm run dev` with a "Draft" badge but are left out of the live site and the sitemap.
+4. Optional screenshots: save them in `public/case-studies/<slug>/` and list them in `gallery` (see the St. Pete entry). Files in `public/` go live even while the case study is a draft.
+5. Set `published: true`, then commit and push. The page appears at `/case-studies/<slug>`, is listed on `/work` and is added to `sitemap.xml` automatically.
 
-### Lint with [ESLint](https://eslint.org/)
+## URLs
 
-```sh
-npm run lint
-```
+`/`, `/work`, `/case-studies/<slug>`, `/services`, `/about`, `/book`, `/privacy`.
+The old `/contact` and `/experience` URLs redirect to `/book` and `/about`.
