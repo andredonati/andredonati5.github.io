@@ -17,6 +17,7 @@ function pagePaths() {
     ...publishedCaseStudies.map((c) => `/case-studies/${c.slug}`),
     '/services',
     '/about',
+    '/dallas-fort-worth',
     '/book',
     '/privacy',
   ]
