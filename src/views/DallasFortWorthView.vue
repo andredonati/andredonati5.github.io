@@ -40,12 +40,12 @@ const fits = [
 
 const faqs = [
   {
-    q: 'You’re based in Sydney. How does that work for a Texas business?',
-    a: 'All of my work happens online, so where I sit doesn’t change the result. We talk by video call or phone, I share progress as I go, and you sign off before anything goes live. I already build for US clients, including St. Pete Bagel Co. in Florida.',
+    q: 'How does working together work?',
+    a: 'We talk by video call or phone, I share progress as I go, and you sign off before anything goes live. I already build websites for US businesses, including St. Pete Bagel Co. in Florida.',
   },
   {
-    q: 'Do you work with businesses outside Dallas and Fort Worth?',
-    a: 'Yes. Arlington, Irving, Plano, Frisco, McKinney, Denton, Grand Prairie, Mesquite, Carrollton and the rest of North Texas are all fine.',
+    q: 'Is my business a good fit?',
+    a: 'If you’re interested and it sounds like we’d work well together, then yes. I focus on established businesses across the Metroplex, but I’m happy to talk with anyone. The free call is the easiest way to find out.',
   },
   {
     q: 'What does a project cost?',
@@ -92,9 +92,9 @@ const faqs = [
         <span class="kicker">who i work with</span>
         <h2 id="fit-heading">A good fit if you’re busy, established and not a “tech person”.</h2>
         <p>
-          Most of my clients have been around for decades and get much of their work from referrals.
-          They don’t want a big agency. They want one person who replies quickly, explains things
-          plainly and gets it done.
+          The businesses I work best with have usually been around for decades and get much of their
+          work from referrals. They don’t want a big agency. They want one person who replies
+          quickly, explains things plainly and gets it done.
         </p>
       </div>
       <ul class="tick-list">
