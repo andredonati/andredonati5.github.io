@@ -41,7 +41,7 @@ const fits = [
 const faqs = [
   {
     q: 'How does working together work?',
-    a: 'We talk by video call or phone, I share progress as I go, and you sign off before anything goes live. I already build websites for US businesses, including St. Pete Bagel Co. in Florida.',
+    a: 'We talk by video call or phone, I share progress as I go, and you sign off before anything goes live.',
   },
   {
     q: 'Is my business a good fit?',
