@@ -9,7 +9,7 @@ usePageMeta({
   path: '/privacy',
 })
 
-const updated = '1 December 2026'
+const updated = '14 December 2026'
 </script>
 
 <template>
@@ -36,6 +36,13 @@ const updated = '1 December 2026'
         </li>
         <li><strong>Email:</strong> whatever you choose to include when you email me directly.</li>
       </ul>
+      <p>
+        <strong>Website analytics:</strong> this site uses Google Tag Manager and Google Analytics to
+        count visits and see which pages and links people use. They set cookies and collect
+        information such as your approximate location, device, browser and the page that referred
+        you. I use this only to improve the site. You can block these cookies in your browser
+        settings.
+      </p>
       <p>This site doesn’t use advertising trackers or sell any information.</p>
 
       <h2>How I use it</h2>
