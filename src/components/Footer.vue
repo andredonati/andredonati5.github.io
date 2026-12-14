@@ -21,6 +21,7 @@ const year = new Date().getFullYear()
           <RouterLink to="/work">Work</RouterLink>
           <RouterLink to="/services">Services</RouterLink>
           <RouterLink to="/about">About</RouterLink>
+          <RouterLink to="/dallas-fort-worth">Dallas–Fort Worth</RouterLink>
           <RouterLink to="/book">Book a call</RouterLink>
           <RouterLink to="/privacy">Privacy</RouterLink>
         </nav>
