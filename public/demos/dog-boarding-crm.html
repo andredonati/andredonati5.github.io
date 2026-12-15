@@ -10,13 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbfaf6,#14112a);--card:light-dark(#fff,#1d1938);--ink:light-dark(#17142b,#f1eefc);--soft:light-dark(#4a4660,#b9b4d2);
---line:light-dark(#e6e2f2,#2f2a55);--deep:#221858;--pur:light-dark(#3d2b99,#c9bcff);--lilac:#b9a8ff;--mint:#7fdcc0;
---tint:light-dark(#eeebfb,#262052);--mtint:light-dark(#ecf8f3,#173a33);--mtext:light-dark(#1f7a5f,#7fdcc0);--err:light-dark(#a8402b,#ff9c86);--etint:light-dark(#fbeee9,#3d2320)}
+--bg:light-dark(#f2f2f7,#111312);--card:light-dark(#fff,#1c1f1e);--ink:light-dark(#1c1c1e,#f2f2f7);--soft:light-dark(#6b6b70,#aeaeb4);
+--line:light-dark(#e5e5ea,#2c302f);--deep:#221858;--pur:light-dark(#2e6e5e,#7fc4b0);--lilac:#b9a8ff;--mint:#7fdcc0;
+--brand:#2e6e5e;--brand-dk:#245a4d;--amber:#d98b3f;--amber-tx:light-dark(#9a5a1f,#f0b77a);--atint:light-dark(#fbeedf,#3a2a18);
+--tint:light-dark(#e4efec,#1d3530);--mtint:light-dark(#e5f3ea,#173a2a);--mtext:light-dark(#2f7a4f,#86d4a6);--err:light-dark(#c8302a,#ff8a80);--etint:light-dark(#ffeae9,#3d2320)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.1}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.1}
 button,input,select{font:inherit;font-size:16px}
 a{color:var(--pur)}
 .scroll{overflow-x:auto}
@@ -27,22 +28,22 @@ a{color:var(--pur)}
 header.app{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
 header.app h1{font-size:clamp(28px,5vw,40px)}
 header.app p{margin:4px 0 0;color:var(--soft)}
-.btn{background:var(--lilac);color:#17142b;border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer}
-.btn:hover{background:#c9bcff}.btn.ghost{background:var(--tint);color:var(--ink)}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand-dk)}.btn.ghost{background:var(--tint);color:var(--ink)}
 :focus-visible{outline:3px solid var(--pur);outline-offset:2px}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px}
 nav.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;min-height:44px;padding:0 14px;color:var(--soft);font-weight:600;cursor:pointer}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--pur)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
-.kpi{background:var(--deep);color:#fbfaf6;border-radius:10px;padding:14px 16px}
-.kpi b{display:block;font:700 34px/1 "Space Grotesk";color:var(--mint)}
+.kpi{background:var(--brand);color:#fbfaf6;border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font:700 34px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff}
 .kpi span{font-size:14px;color:#d8d2f5}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .card h2{font-size:20px;margin-bottom:10px}
 .row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
-.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 16px "Space Grotesk";color:#17142b}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#1c1c1e}
 .row .who{flex:1}.row .who b{display:block}.row .who small{color:var(--soft)}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--tint);color:var(--pur);font-weight:600;white-space:nowrap}
 .tag.ok{background:var(--mtint);color:var(--mtext)}.tag.bad{background:var(--etint);color:var(--err)}
@@ -56,11 +57,11 @@ th{font-size:13px;color:var(--soft);font-weight:600}
 .cal .h.today{color:var(--pur);font-weight:700}
 .cal .k{font-size:14px;font-weight:600;padding:8px 4px}
 .cal .c{min-height:44px;border-radius:8px;background:var(--tint)}
-.cal .c.on{background:var(--lilac);color:#17142b;font-size:13px;font-weight:600;padding:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cal .c.on{background:var(--amber);color:#2a1a08;font-size:13px;font-weight:600;padding:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .occ{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
 .occ div{text-align:center;font-size:13px;color:var(--soft)}
 .occ i{display:block;height:70px;background:var(--tint);border-radius:6px;position:relative;margin-bottom:4px}
-.occ i s{position:absolute;left:0;right:0;bottom:0;background:var(--pur);border-radius:6px;text-decoration:none}
+.occ i s{position:absolute;left:0;right:0;bottom:0;background:var(--brand);border-radius:6px;text-decoration:none}
 .search{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);margin-bottom:12px}
 .pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
 .pet h3{font-size:19px}.pet p{margin:6px 0;color:var(--soft);font-size:15px}
@@ -72,13 +73,14 @@ form.f label{display:grid;gap:4px;font-size:14px;font-weight:600}
 form.f input,form.f select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .msg{min-height:20px;font-size:14px;color:var(--err)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fbfaf6;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c1c1e;color:#fbfaf6;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 .note{font-size:13px;color:var(--soft);margin-top:20px}
 footer{background:var(--deep);color:#d8d2f5;padding:28px 16px;margin-top:20px}
 footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 footer h3{color:#fbfaf6;font-size:22px}footer p{margin:4px 0 0;max-width:60ch}
 footer a.btn{display:inline-grid;place-items:center;text-decoration:none}
+footer a.btn{background:var(--lilac);color:#17142b}footer a.btn:hover{background:#c9bcff}footer h3{font-family:"Space Grotesk",Inter,sans-serif}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 </style>
@@ -134,7 +136,7 @@ const fmt=d=>d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+n.toFixed(2);
 const RATE=55;
-const cols=['#b9a8ff','#7fdcc0','#ffd59e','#a8d8ff','#ffb3c7','#c9e6a1'];
+const cols=['#bcd9d1','#f5cfa6','#c4d9e1','#d3cde6','#f0dca8','#e6c0b5'];
 const kennels=['Suite 1','Suite 2','Run A','Run B','Run C','Run D'];
 const owners=[
  {id:1,name:'Priya Natarajan',phone:'0400 000 101',email:'priya@example.com'},
