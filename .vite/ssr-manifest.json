@@ -174,7 +174,7 @@
     "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
     "/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
   ],
-  "src/components/Footer.vue?vue&type=style&index=0&scoped=2875047b&lang.css": [
+  "src/components/Footer.vue?vue&type=style&index=0&scoped=d6e2326e&lang.css": [
     "/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2",
     "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
     "/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
@@ -189,7 +189,7 @@
     "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
     "/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
   ],
-  "src/components/HeaderNav.vue?vue&type=style&index=0&scoped=c31e43da&lang.css": [
+  "src/components/HeaderNav.vue?vue&type=style&index=0&scoped=30eff735&lang.css": [
     "/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2",
     "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
     "/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
@@ -203,6 +203,10 @@
     "/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2",
     "/assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
     "/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
+  ],
+  "src/data/prototypes.ts": [
+    "/assets/PrototypesView-BIRF71ZH.js",
+    "/assets/PrototypesView-BCA6H4Um.css"
   ],
   "src/data/services.ts": [
     "/assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2",
@@ -225,51 +229,51 @@
     "/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
   ],
   "src/views/AboutView.vue": [
-    "/assets/AboutView-DC-LE6qL.js",
+    "/assets/AboutView-nyt9T9so.js",
     "/assets/AboutView-Blr9WK96.css"
   ],
   "src/views/AboutView.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/AboutView-DC-LE6qL.js",
+    "/assets/AboutView-nyt9T9so.js",
     "/assets/AboutView-Blr9WK96.css"
   ],
   "src/views/AboutView.vue?vue&type=style&index=0&scoped=82b34896&lang.css": [
-    "/assets/AboutView-DC-LE6qL.js",
+    "/assets/AboutView-nyt9T9so.js",
     "/assets/AboutView-Blr9WK96.css"
   ],
   "src/views/BookView.vue": [
-    "/assets/BookView-BDyUFIOs.js",
+    "/assets/BookView-BLw21wcu.js",
     "/assets/BookView-Cbxp7Hkv.css"
   ],
   "src/views/BookView.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/BookView-BDyUFIOs.js",
+    "/assets/BookView-BLw21wcu.js",
     "/assets/BookView-Cbxp7Hkv.css"
   ],
   "src/views/BookView.vue?vue&type=style&index=0&scoped=bc2767c2&lang.css": [
-    "/assets/BookView-BDyUFIOs.js",
+    "/assets/BookView-BLw21wcu.js",
     "/assets/BookView-Cbxp7Hkv.css"
   ],
   "src/views/CaseStudyView.vue": [
-    "/assets/CaseStudyView-De8aOoIx.js",
+    "/assets/CaseStudyView-BCA7Gcg4.js",
     "/assets/CaseStudyView-dtJbGENf.css"
   ],
   "src/views/CaseStudyView.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/CaseStudyView-De8aOoIx.js",
+    "/assets/CaseStudyView-BCA7Gcg4.js",
     "/assets/CaseStudyView-dtJbGENf.css"
   ],
   "src/views/CaseStudyView.vue?vue&type=style&index=0&scoped=99846b68&lang.css": [
-    "/assets/CaseStudyView-De8aOoIx.js",
+    "/assets/CaseStudyView-BCA7Gcg4.js",
     "/assets/CaseStudyView-dtJbGENf.css"
   ],
   "src/views/DallasFortWorthView.vue": [
-    "/assets/DallasFortWorthView-nYxyW5f5.js",
+    "/assets/DallasFortWorthView-BtoABzo6.js",
     "/assets/DallasFortWorthView-CdfI98Ys.css"
   ],
   "src/views/DallasFortWorthView.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/DallasFortWorthView-nYxyW5f5.js",
+    "/assets/DallasFortWorthView-BtoABzo6.js",
     "/assets/DallasFortWorthView-CdfI98Ys.css"
   ],
   "src/views/DallasFortWorthView.vue?vue&type=style&index=0&scoped=47eb80cb&lang.css": [
-    "/assets/DallasFortWorthView-nYxyW5f5.js",
+    "/assets/DallasFortWorthView-BtoABzo6.js",
     "/assets/DallasFortWorthView-CdfI98Ys.css"
   ],
   "src/views/HomeView.vue": [
@@ -288,51 +292,63 @@
     "/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2"
   ],
   "src/views/NotFoundView.vue": [
-    "/assets/NotFoundView-BnzOcd7A.js",
+    "/assets/NotFoundView-kQ9rVfcH.js",
     "/assets/NotFoundView-DlbL9-Di.css"
   ],
   "src/views/NotFoundView.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/NotFoundView-BnzOcd7A.js",
+    "/assets/NotFoundView-kQ9rVfcH.js",
     "/assets/NotFoundView-DlbL9-Di.css"
   ],
   "src/views/NotFoundView.vue?vue&type=style&index=0&scoped=626071b0&lang.css": [
-    "/assets/NotFoundView-BnzOcd7A.js",
+    "/assets/NotFoundView-kQ9rVfcH.js",
     "/assets/NotFoundView-DlbL9-Di.css"
   ],
   "src/views/PrivacyView.vue": [
-    "/assets/PrivacyView-CUoXvYln.js",
+    "/assets/PrivacyView-BDpt0NQZ.js",
     "/assets/PrivacyView-_wRA_mbd.css"
   ],
   "src/views/PrivacyView.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/PrivacyView-CUoXvYln.js",
+    "/assets/PrivacyView-BDpt0NQZ.js",
     "/assets/PrivacyView-_wRA_mbd.css"
   ],
   "src/views/PrivacyView.vue?vue&type=style&index=0&scoped=f1dddd33&lang.css": [
-    "/assets/PrivacyView-CUoXvYln.js",
+    "/assets/PrivacyView-BDpt0NQZ.js",
     "/assets/PrivacyView-_wRA_mbd.css"
   ],
+  "src/views/PrototypesView.vue": [
+    "/assets/PrototypesView-BIRF71ZH.js",
+    "/assets/PrototypesView-BCA6H4Um.css"
+  ],
+  "src/views/PrototypesView.vue?vue&type=script&setup=true&lang.ts": [
+    "/assets/PrototypesView-BIRF71ZH.js",
+    "/assets/PrototypesView-BCA6H4Um.css"
+  ],
+  "src/views/PrototypesView.vue?vue&type=style&index=0&scoped=798ff5b0&lang.css": [
+    "/assets/PrototypesView-BIRF71ZH.js",
+    "/assets/PrototypesView-BCA6H4Um.css"
+  ],
   "src/views/ServicesView.vue": [
-    "/assets/ServicesView-DmUrv7qL.js",
+    "/assets/ServicesView-8vppeZXF.js",
     "/assets/ServicesView-Djb9dmxV.css"
   ],
   "src/views/ServicesView.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/ServicesView-DmUrv7qL.js",
+    "/assets/ServicesView-8vppeZXF.js",
     "/assets/ServicesView-Djb9dmxV.css"
   ],
   "src/views/ServicesView.vue?vue&type=style&index=0&scoped=a60d34dd&lang.css": [
-    "/assets/ServicesView-DmUrv7qL.js",
+    "/assets/ServicesView-8vppeZXF.js",
     "/assets/ServicesView-Djb9dmxV.css"
   ],
   "src/views/WorkView.vue": [
-    "/assets/WorkView-BRmZhdz6.js",
+    "/assets/WorkView-CyljhYRJ.js",
     "/assets/WorkView-C-9iBoCT.css"
   ],
   "src/views/WorkView.vue?vue&type=script&setup=true&lang.ts": [
-    "/assets/WorkView-BRmZhdz6.js",
+    "/assets/WorkView-CyljhYRJ.js",
     "/assets/WorkView-C-9iBoCT.css"
   ],
   "src/views/WorkView.vue?vue&type=style&index=0&scoped=26040997&lang.css": [
-    "/assets/WorkView-BRmZhdz6.js",
+    "/assets/WorkView-CyljhYRJ.js",
     "/assets/WorkView-C-9iBoCT.css"
   ]
 }
