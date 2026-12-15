@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-currency finance app demo</title>
+<meta name="claude:search" content="An interactive demo of a personal finance app for people who earn in Australian dollars and spend in US dollars, filled with made-up sample data. It shows spending, savings and investing totals, a ledger with a needs-review step for uploaded statements, the hidden cost of each currency conversion against the mid-market rate, savings goals and connected accounts. Built as a portfolio piece by Donati Designs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3fa,#100e22);--app:light-dark(#f8fafc,#14122a);--card:light-dark(#fff,#1d1a38);--ink:light-dark(#0f172a,#eef0fb);--soft:light-dark(#475569,#aeb3cc);
+--line:light-dark(#e2e8f0,#2d2a50);--deep:#221858;--lilac:#b9a8ff;--mint:#7fdcc0;
+--pri:light-dark(#4f46e5,#a5b4fc);--ptint:light-dark(#e0e7ff,#27245a);
+--spend:light-dark(#dc2626,#ff8a8a);--save:light-dark(#047857,#6ee7b7);--invest:light-dark(#4338ca,#a5b4fc);--fx:light-dark(#b45309,#fbbf24);
+--warn:light-dark(#fffbeb,#3a2a10);--warnline:light-dark(#fcd34d,#7c5a12);--aud:light-dark(#0d9488,#5eead4);--audsoft:light-dark(#ccfbf1,#123b37);--usdsoft:light-dark(#e0e7ff,#27245a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0;line-height:1.15}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.ribbon{background:var(--deep);color:#fbfaf6;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px}
+.ribbon b{font-family:"Space Grotesk";font-size:16px}.ribbon a{color:var(--lilac);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,460px) minmax(0,340px);gap:32px;justify-content:center;padding:24px 16px 40px;align-items:start}
+.about h2{font-size:26px;margin-bottom:10px}.about p{color:var(--soft);margin:0 0 12px}
+.about ul{padding-left:18px;color:var(--soft);margin:0}.about li{margin-bottom:6px}
+.phone{background:var(--app);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgb(15 23 42/.14);display:flex;flex-direction:column;height:min(780px,calc(100dvh - 120px));min-height:560px}
+.screen{flex:1;overflow-y:auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.top h1{font-size:24px}
+.seg{display:flex;background:var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;min-height:38px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:600;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+button.card{display:block;width:100%;text-align:left;cursor:pointer}
+.label{font-size:13px;color:var(--soft);font-weight:600}
+.hero b{display:block;font:700 40px/1.1 "Space Grotesk";margin:4px 0}
+.hero small{color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;border-top:4px solid var(--c)}
+.tile b{display:block;font:700 18px "Space Grotesk";margin-top:2px}
+.tile small{font-size:12px;color:var(--soft)}
+.alert{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.alert button{flex:none;border:0;background:none;color:var(--pri);font-weight:600;min-height:44px;cursor:pointer;font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.quote{border-left:4px solid var(--lilac);font-size:15px}
+.link{color:var(--pri);font-weight:600;font-size:14px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.row:first-child{border-top:0}
+.row .m{flex:1}.row .m b{display:block;font-weight:600;font-size:15px}.row .m small{color:var(--soft);font-size:13px}
+.row .a{text-align:right;font-weight:600;font-size:15px}
+.ico{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--ptint);font-size:18px}
+.day{font-size:13px;font-weight:600;color:var(--soft);margin:14px 0 2px;position:sticky;top:-16px;background:var(--app);padding:6px 0;z-index:1}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--ptint);color:var(--pri)}
+.pill.rev{background:var(--warn);color:var(--fx);border:1px solid var(--warnline)}
+.pill.aud{background:var(--audsoft);color:var(--aud)}.pill.usd{background:var(--usdsoft);color:var(--pri)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--app);border-color:var(--ink)}
+.btn{border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer;background:var(--pri);color:#fff}
+:root .btn{color:light-dark(#fff,#14122a)}
+.btn.ghost{background:var(--ptint);color:var(--pri)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.chart{display:block;width:100%;height:auto}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.cmp div{background:var(--app);border-radius:12px;padding:10px}
+.cmp b{display:block;font:700 20px "Space Grotesk"}
+nav.tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--card)}
+nav.tabbar button{border:0;background:none;min-height:60px;font-size:12px;font-weight:600;color:var(--soft);cursor:pointer;display:grid;place-items:center;gap:0;padding:6px 0}
+nav.tabbar button span{font-size:20px;line-height:1}
+nav.tabbar button[aria-current=page]{color:var(--pri)}
+dialog{border:0;border-radius:20px;padding:0;background:var(--card);color:var(--ink);width:min(440px,94vw)}
+dialog::backdrop{background:rgb(15 23 42/.5)}
+.sheet{padding:20px}
+.sheet h2{font-size:20px;margin-bottom:4px}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;margin:14px 0}
+.sheet dt{color:var(--soft)}.sheet dd{margin:0}
+.sheet select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--app);width:100%}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--save);margin-right:6px}
+.dot.warn{background:var(--fx)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#fbfaf6;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast.show{opacity:1}
+footer{background:var(--deep);color:#d8d2f5;padding:28px 16px}
+footer .in{max-width:840px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer h3{color:#fbfaf6;font-size:22px}footer p{margin:4px 0 0;max-width:52ch}
+footer a{display:inline-grid;place-items:center;text-decoration:none;background:var(--lilac);color:#17142b;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,460px)}.about{order:-1}}
+@media(max-width:500px){.stage{padding:12px 8px 28px}.phone{border-radius:18px;height:calc(100dvh - 90px)}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span><b>Donati Designs.</b> Live demo of a personal finance app I designed and built. All accounts, transactions and amounts are made up.</span><a href="https://adonati.com/?utm_source=website&amp;utm_medium=demo&amp;utm_campaign=financials-app">adonati.com →</a></div>
+
+<div class="stage">
+  <main class="phone" aria-label="Finance app demo">
+    <div class="screen" id="screen" tabindex="-1"></div>
+    <nav class="tabbar" aria-label="App sections">
+      <button data-tab="home" aria-current="page"><span aria-hidden="true">◎</span>Home</button>
+      <button data-tab="tx"><span aria-hidden="true">≡</span>Activity</button>
+      <button data-tab="fx"><span aria-hidden="true">⇄</span>FX cost</button>
+      <button data-tab="goals"><span aria-hidden="true">★</span>Goals</button>
+      <button data-tab="acct"><span aria-hidden="true">▣</span>Accounts</button>
+    </nav>
+  </main>
+  <aside class="about">
+    <h2>One view of money in two currencies</h2>
+    <p>Built for someone who earns in Australian dollars, spends in US dollars and banks in both countries. Most budgeting apps assume one country and one currency, so this one was designed around that gap.</p>
+    <ul>
+      <li>Spending, savings and investing totals across every account, in one currency</li>
+      <li>The real cost of every currency conversion, compared with the mid-market rate</li>
+      <li>Statement uploads for banks that can't connect live, with a quick review step before anything is counted</li>
+      <li>Savings goals and spending budgets that show whether you're on track</li>
+    </ul>
+  </aside>
+</div>
+
+<footer><div class="in"><div><h3>Need a tool built around how you actually work?</h3><p>I design and build custom apps and clickable prototypes for small businesses and the people who run them.</p></div><a href="https://adonati.com/?utm_source=website&amp;utm_medium=demo&amp;utm_campaign=financials-app">Visit adonati.com</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="sheet" id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+// ---------- made-up sample data ----------
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const DAY = 864e5;
+const today = new Date(); today.setHours(12, 0, 0, 0);
+const dAgo = n => new Date(today.getTime() - n * DAY);
+const RATE = 0.655; // illustrative AUD→USD
+
+const accounts = [
+  {id: 'a1', name: 'Harbour Bank Everyday', type: 'Checking', cur: 'AUD', conn: 'Statement upload', last: dAgo(48)},
+  {id: 'a2', name: 'Harbour Bank Saver', type: 'Savings', cur: 'AUD', conn: 'Statement upload', last: dAgo(17)},
+  {id: 'a3', name: 'Lakeside Bank Checking', type: 'Checking', cur: 'USD', conn: 'Live connection', synced: 2},
+  {id: 'a4', name: 'Lakeside Rewards Card', type: 'Credit card', cur: 'USD', conn: 'Live connection', synced: 2},
+  {id: 'a5', name: 'Index Fund Account', type: 'Investment', cur: 'USD', conn: 'Live connection', synced: 26},
+];
+const acct = id => accounts.find(a => a.id === id);
+
+const CATS = {Groceries: '🛒', 'Dining out': '🍜', Transport: '🚌', Rent: '🏠', Utilities: '💡', Subscriptions: '📺', Shopping: '🛍️', Health: '💊', Travel: '✈️', Income: '💼', Transfer: '⇄'};
+const merchants = {
+  Groceries: ['Greenleaf Market', 'Corner Grocer', 'Fresh Fields Co-op'],
+  'Dining out': ['Noodle Bar 88', 'Sunny Side Café', 'Taco Lane', 'The Pizza Room'],
+  Transport: ['Metro Transit', 'RideShare trip', 'City Bike Hire'],
+  Shopping: ['Northside Books', 'Hardware Depot', 'Online Store'],
+  Health: ['Main St Pharmacy', 'Fit Gym'],
+};
+const tx = [];
+let tid = 0;
+const add = (o) => tx.push({id: 't' + (++tid), status: 'confirmed', ...o});
+for (let i = 364; i >= 0; i--) {
+  const d = dAgo(i), dow = d.getDay(), dom = d.getDate();
+  if (dom === 1 || dom === 15) add({date: d, m: 'Salary · Example Pty Ltd', cat: 'Income', acc: 'a1', cur: 'AUD', amt: 5200});
+  if (dom === 1) {
+    add({date: d, m: 'Riverside Apartments', cat: 'Rent', acc: 'a3', cur: 'USD', amt: -1850});
+    add({date: d, m: 'Monthly contribution', cat: 'Transfer', acc: 'a3', cur: 'USD', amt: -500, transfer: 'investment'});
+  }
+  if (dom === 5) add({date: d, m: 'City Power & Water', cat: 'Utilities', acc: 'a3', cur: 'USD', amt: -(110 + Math.round(rnd() * 60))});
+  if (dom === 9) { add({date: d, m: 'StreamBox', cat: 'Subscriptions', acc: 'a4', cur: 'USD', amt: -15.99}); add({date: d, m: 'Cloud Storage Plus', cat: 'Subscriptions', acc: 'a4', cur: 'USD', amt: -2.99}); }
+  if (dow === 0 || dow === 3) add({date: d, m: pick(merchants.Groceries), cat: 'Groceries', acc: 'a4', cur: 'USD', amt: -(45 + Math.round(rnd() * 70))});
+  if (rnd() < 0.42) add({date: d, m: pick(merchants['Dining out']), cat: 'Dining out', acc: 'a4', cur: 'USD', amt: -(14 + Math.round(rnd() * 46))});
+  if (rnd() < 0.35) add({date: d, m: pick(merchants.Transport), cat: 'Transport', acc: 'a4', cur: 'USD', amt: -(3 + Math.round(rnd() * 22))});
+  if (rnd() < 0.12) add({date: d, m: pick(merchants.Shopping), cat: 'Shopping', acc: 'a4', cur: 'USD', amt: -(20 + Math.round(rnd() * 120))});
+  if (rnd() < 0.05) add({date: d, m: pick(merchants.Health), cat: 'Health', acc: 'a4', cur: 'USD', amt: -(12 + Math.round(rnd() * 50))});
+  if (rnd() < 0.06) add({date: d, m: 'Harbour Bank card purchase', cat: 'Shopping', acc: 'a1', cur: 'AUD', amt: -(25 + Math.round(rnd() * 90))});
+}
+// a few uploaded-statement rows waiting for review
+[[19, 'BP SERVICE 0412', 'Transport', -64.2], [22, 'SQ *HARBOURSIDE CAFE', 'Dining out', -18.5], [25, 'PHARMACY 2209', 'Health', -31.95]].forEach(([n, m, c, a]) => add({date: dAgo(n), m, cat: c, acc: 'a1', cur: 'AUD', amt: a, status: 'review'}));
+
+// currency conversions (AUD → USD), every ~2 months
+const fx = [];
+[340, 286, 231, 170, 118, 63, 12].forEach((n, i) => {
+  const sent = [2000, 1500, 3000, 2500, 1800, 2200, 2800][i];
+  const mid = [0.662, 0.649, 0.671, 0.658, 0.664, 0.651, 0.657][i];
+  const spread = [0.0128, 0.0091, 0.0142, 0.0108, 0.0097, 0.0135, 0.0112][i];
+  const exec = +(mid * (1 - spread)).toFixed(4);
+  const recv = +(sent * exec).toFixed(2);
+  const loss = +(sent * mid - recv).toFixed(2);
+  fx.push({id: 'fx' + i, date: dAgo(n), sent, recv, mid, exec, loss, pct: loss / (sent * mid) * 100});
+  add({date: dAgo(n), m: 'Transfer to Lakeside Bank', cat: 'Transfer', acc: 'a1', cur: 'AUD', amt: -sent, transfer: 'fx', fxId: 'fx' + i});
+});
+tx.sort((a, b) => b.date - a.date);
+
+const goals = [
+  {id: 'g1', kind: 'save', label: 'Monthly savings goal', target: 4000, period: 'month'},
+  {id: 'g2', kind: 'budget', label: 'Monthly Dining out budget', cat: 'Dining out', target: 450, period: 'month'},
+];
+
+// ---------- helpers ----------
+const usd = t => t.cur === 'USD' ? t.amt : t.amt * RATE;
+const money = (n, cur = 'USD', dp = 0) => (n < 0 ? '−' : '') + (cur === 'AUD' ? 'A$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: dp, maximumFractionDigits: dp});
+const fmtDate = d => d.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+function range(p, back = 0) {
+  if (p === 'week') { const end = new Date(today.getTime() - back * 7 * DAY + DAY / 2); return [new Date(end - 7 * DAY), end]; }
+  if (p === 'month') { const s = new Date(today.getFullYear(), today.getMonth() - back, 1); const e = back ? new Date(today.getFullYear(), today.getMonth() - back + 1, 1) : new Date(today.getTime() + DAY / 2); return [s, e]; }
+  const s = new Date(today.getFullYear() - back, 0, 1); const e = back ? new Date(today.getFullYear() - back + 1, 0, 1) : new Date(today.getTime() + DAY / 2); return [s, e];
+}
+const inR = (d, [s, e]) => d >= s && d < e;
+function totals(p, back = 0) {
+  const r = range(p, back), rows = tx.filter(t => t.status === 'confirmed' && inR(t.date, r));
+  const income = rows.filter(t => t.cat === 'Income').reduce((s, t) => s + usd(t), 0);
+  const spending = -rows.filter(t => t.amt < 0 && !t.transfer).reduce((s, t) => s + usd(t), 0);
+  const invested = -rows.filter(t => t.transfer === 'investment').reduce((s, t) => s + usd(t), 0);
+  const fxLoss = fx.filter(f => inR(f.date, r)).reduce((s, f) => s + f.loss, 0);
+  return {income, spending, total: income - spending, invested, liquid: income - spending - invested, fxLoss, n: fx.filter(f => inR(f.date, r)).length};
+}
+const catSpend = (cat, r) => -tx.filter(t => t.status === 'confirmed' && t.cat === cat && inR(t.date, r)).reduce((s, t) => s + usd(t), 0);
+
+// ---------- state & rendering ----------
+const S = {tab: 'home', period: 'month', fxPeriod: 'year', filter: 'all'};
+const $s = document.getElementById('screen');
+const PL = {week: 'week', month: 'month', year: 'year'};
+
+function seg(name, val, opts) {
+  return `<div class="seg" role="group" aria-label="Period">${opts.map(([v, l]) => `<button data-seg="${name}" data-v="${v}" aria-pressed="${v === val}">${l}</button>`).join('')}</div>`;
+}
+
+const views = {
+  home() {
+    const t = totals(S.period), prev = totals(S.period, 1);
+    const delta = prev.spending ? Math.round((t.spending / prev.spending - 1) * 100) : null;
+    const review = tx.filter(x => x.status === 'review').length;
+    const stale = accounts.filter(a => a.last && (today - a.last) / DAY > 35);
+    const g = goals[0], gr = range('month'), gs = totals('month').total, gp = Math.min(100, gs / g.target * 100);
+    const m = range('month'), din = catSpend('Dining out', m);
+    let avg = 0; for (let b = 1; b <= 3; b++) avg += catSpend('Dining out', range('month', b)) / 3;
+    const dayOfMonth = today.getDate(), daysIn = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+    const pace = din / dayOfMonth * daysIn, diff = Math.round((pace / avg - 1) * 100);
+    return `<div class="top"><h1>Overview</h1>${seg('period', S.period, [['week', 'Week'], ['month', 'Month'], ['year', 'Year']])}</div>
+    ${stale.map(a => `<div class="alert"><span>${esc(a.name)} hasn't had a statement since ${fmtDate(a.last)}.</span><button data-act="upload" data-id="${a.id}">Upload</button></div>`).join('')}
+    ${review ? `<div class="alert"><span>${review} uploaded transactions need a quick review.</span><button data-act="goReview">Review</button></div>` : ''}
+    <button class="card hero" data-go="tx"><span class="label">Total saved this ${PL[S.period]}</span><b class="num" style="color:${t.total >= 0 ? 'var(--save)' : 'var(--spend)'}">${money(t.total)}</b><small class="num">Income ${money(t.income)} − Spending ${money(t.spending)}</small></button>
+    <div class="tiles">
+      <div class="tile" style="--c:var(--spend)"><small>Spent</small><b class="num">${money(t.spending)}</b>${delta !== null ? `<small>${delta >= 0 ? '↑' : '↓'}${Math.abs(delta)}% vs last ${PL[S.period]}</small>` : ''}</div>
+      <div class="tile" style="--c:var(--save)"><small>Liquid savings</small><b class="num">${money(t.liquid)}</b></div>
+      <div class="tile" style="--c:var(--invest)"><small>Invested</small><b class="num">${money(t.invested)}</b></div>
+    </div>
+    <button class="card" data-go="fx"><span class="label">Lost to exchange rates this ${PL[S.period]}</span><b class="num" style="display:block;font:700 26px 'Space Grotesk';color:var(--fx);margin:4px 0">${money(t.fxLoss, 'USD', 2)}</b><span class="link">${t.n ? `${t.n} conversion${t.n > 1 ? 's' : ''} · ` : 'No conversions yet · '}View detail →</span></button>
+    <button class="card" data-go="goals"><span class="label">${g.label}</span><div class="bar"><i style="width:${Math.max(0, gp)}%"></i></div><span class="num" style="font-size:14px">${money(gs)} of ${money(g.target)} this month</span></button>
+    <div class="card quote"><span class="label">This month so far</span><p style="margin:4px 0 0">At this pace you'll spend ${money(pace)} on dining out this month, ${Math.abs(diff)}% ${diff >= 0 ? 'more' : 'less'} than your 3-month average of ${money(avg)}.</p></div>`;
+  },
+  tx() {
+    const list = tx.filter(t => S.filter === 'review' ? t.status === 'review' : S.filter === 'transfers' ? t.transfer : true).slice(0, S.filter === 'all' ? 120 : 200);
+    const nrev = tx.filter(t => t.status === 'review').length;
+    let html = `<div class="top"><h1>Activity</h1></div>
+    <div class="chips" role="group" aria-label="Filter">${[['all', 'All'], ['review', `Needs review (${nrev})`], ['transfers', 'Transfers']].map(([v, l]) => `<button data-filter="${v}" aria-pressed="${S.filter === v}">${l}</button>`).join('')}</div>`;
+    if (S.filter === 'review' && nrev) html += `<div class="card" style="font-size:15px">These came from an uploaded bank statement. Check each one before it's counted in your totals.<div class="btns" style="margin-top:10px"><button class="btn" data-act="confirmAll">Confirm all ${nrev}</button></div></div>`;
+    if (!list.length) return html + `<div class="card" style="text-align:center"><b>All caught up.</b><p style="margin:4px 0 0;color:var(--soft)">Nothing to review right now.</p></div>`;
+    let last = '';
+    for (const t of list) {
+      const k = t.date.toDateString();
+      if (k !== last) { const n = Math.round((today - t.date) / DAY); html += `<h2 class="day">${n === 0 ? 'Today' : n === 1 ? 'Yesterday' : fmtDate(t.date)}</h2>`; last = k; }
+      html += `<button class="row" data-tx="${t.id}"><span class="ico" aria-hidden="true">${CATS[t.cat]}</span><span class="m"><b>${esc(t.m)}</b><small>${t.transfer ? '<span class="pill">Transfer</span>' : esc(t.cat)}${t.status === 'review' ? ' <span class="pill rev">Needs review</span>' : ''} · ${esc(acct(t.acc).name)}</small></span><span class="a num" style="color:${t.amt < 0 ? 'var(--spend)' : 'var(--save)'}">${money(t.amt, t.cur, 2)}</span></button>`;
+    }
+    return html;
+  },
+  fx() {
+    const r = S.fxPeriod === 'all' ? [new Date(0), new Date(today.getTime() + DAY)] : range(S.fxPeriod);
+    const rows = fx.filter(f => inR(f.date, r)).sort((a, b) => b.date - a.date);
+    const total = rows.reduce((s, f) => s + f.loss, 0), avgPct = rows.length ? rows.reduce((s, f) => s + f.pct, 0) / rows.length : 0;
+    // cumulative chart
+    const asc = [...rows].reverse(); let cum = 0; const pts = asc.map(f => (cum += f.loss));
+    const W = 400, H = 120, max = Math.max(1, cum);
+    const xy = pts.map((v, i) => [20 + (asc.length < 2 ? (W - 40) / 2 : i * (W - 40) / (asc.length - 1)), H - 18 - v / max * (H - 36)]);
+    const chart = asc.length ? `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative exchange-rate cost: ${money(total, 'USD', 2)} over ${rows.length} conversions"><line x1="20" x2="${W - 20}" y1="${H - 18}" y2="${H - 18}" stroke="var(--line)"/><polyline fill="none" stroke="var(--fx)" stroke-width="3" stroke-linejoin="round" points="${xy.map(p => p.join(',')).join(' ')}"/>${xy.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--fx)"/><text x="${p[0]}" y="${H - 3}" font-size="11" text-anchor="middle" fill="var(--soft)">${asc[i].date.toLocaleDateString('en-US', {month: 'short'})}</text>`).join('')}</svg>` : '';
+    return `<div class="top"><h1>FX cost</h1>${seg('fx', S.fxPeriod, [['month', 'Month'], ['year', 'Year'], ['all', 'All']])}</div>
+    <div class="card hero"><span class="label">Lost to exchange rates</span><b class="num" style="color:var(--fx)">${money(total, 'USD', 2)}</b><small>${rows.length ? `Across ${rows.length} conversion${rows.length > 1 ? 's' : ''}, ${avgPct.toFixed(2)}% below the mid-market rate on average` : `No conversions this ${S.fxPeriod}`}</small></div>
+    ${chart ? `<div class="card"><span class="label">Running total</span>${chart}</div>` : ''}
+    ${rows.length ? `<div class="card">${rows.map(f => `<button class="row" data-fx="${f.id}"><span class="ico" aria-hidden="true">⇄</span><span class="m"><b>${fmtDate(f.date)} · Harbour → Lakeside</b><small class="num">${money(f.sent, 'AUD', 2)} → ${money(f.recv, 'USD', 2)}</small></span><span class="a num" style="color:var(--fx)">${money(f.loss, 'USD', 2)}<br><small>${f.pct.toFixed(2)}%</small></span></button>`).join('')}</div>` : ''}`;
+  },
+  goals() {
+    const m = range('month'), dl = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    return `<div class="top"><h1>Goals</h1><button class="btn ghost" data-act="addGoal">+ Add goal</button></div>` + goals.map(g => {
+      const actual = g.kind === 'save' ? totals('month').total : catSpend(g.cat, m);
+      const pct = Math.max(0, Math.min(100, actual / g.target * 100));
+      const over = g.kind === 'budget' && actual > g.target;
+      const color = g.kind === 'save' ? 'var(--pri)' : over ? 'var(--spend)' : 'var(--fx)';
+      let note;
+      if (g.kind === 'save') note = actual >= g.target ? `Goal reached, with ${money(actual - g.target)} to spare.` : `You need ${money(g.target - actual)} more by ${fmtDate(dl)} to hit this.`;
+      else note = over ? `${money(actual - g.target)} over budget this month.` : `${money(g.target - actual)} left to spend until ${fmtDate(dl)}.`;
+      return `<div class="card"><span class="label">${g.label}</span><div class="bar"><i style="width:${pct}%;background:${color}"></i></div><b class="num">${money(actual)}</b> <span class="num" style="color:var(--soft)">of ${money(g.target)}</span><p style="margin:6px 0 0;font-size:15px">${note}</p></div>`;
+    }).join('');
+  },
+  acct() {
+    const sect = (title, list) => `<h2 class="day" style="position:static">${title}</h2><div class="card">${list.map(a => {
+      const stale = a.last && (today - a.last) / DAY > 35;
+      const cap = a.last ? `<span class="dot ${stale ? 'warn' : ''}"></span>Last statement ${fmtDate(a.last)}` : `<span class="dot"></span>Synced ${a.synced < 1 ? 'just now' : a.synced < 60 ? a.synced + ' min ago' : Math.round(a.synced / 60) + ' h ago'}`;
+      const rev = tx.some(t => t.acc === a.id && t.status === 'review');
+      return `<div class="row" style="cursor:default"><span class="m"><b>${esc(a.name)}</b><small>${cap} · <span class="pill ${a.cur.toLowerCase()}">${a.cur}</span> ${a.type}${rev ? ' <span class="pill rev">Needs review</span>' : ''}</small></span>${a.last ? `<button class="btn ghost" data-act="upload" data-id="${a.id}" style="min-height:40px;font-size:14px">Upload</button>` : `<button class="btn ghost" data-act="sync" data-id="${a.id}" style="min-height:40px;font-size:14px">Sync</button>`}</div>`;
+    }).join('')}</div>`;
+    return `<div class="top"><h1>Accounts</h1></div>` + sect('Connected live', accounts.filter(a => !a.last)) + sect('Statement uploads', accounts.filter(a => a.last)) + `<p style="font-size:13px;color:var(--soft)">Some banks can't connect live, so their statements are uploaded as PDFs. The app reads them and treats them the same as connected accounts once you've reviewed them.</p>`;
+  },
+};
+
+function render() {
+  $s.innerHTML = views[S.tab]();
+  document.querySelectorAll('nav.tabbar button').forEach(b => b.dataset.tab === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+}
+function go(tab) { S.tab = tab; render(); $s.scrollTop = 0; $s.focus({preventScroll: true}); }
+
+const toastEl = document.getElementById('toast'); let tt;
+function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 2600); }
+
+const dlg = document.getElementById('dlg'), body = document.getElementById('dlgBody');
+function openTx(t) {
+  const f = t.fxId && fx.find(x => x.id === t.fxId);
+  body.innerHTML = `<h2 id="dlgTitle">${esc(t.m)}</h2><span class="num" style="font:700 26px 'Space Grotesk';color:${t.amt < 0 ? 'var(--spend)' : 'var(--save)'}">${money(t.amt, t.cur, 2)}</span>
+  <dl><dt>Date</dt><dd>${t.date.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'})}</dd><dt>Account</dt><dd>${esc(acct(t.acc).name)}</dd><dt>Source</dt><dd>${acct(t.acc).conn}</dd>${t.cur === 'AUD' ? `<dt>In USD</dt><dd class="num">≈ ${money(usd(t), 'USD', 2)}</dd>` : ''}</dl>
+  ${t.transfer ? `<p style="margin:0 0 14px">${f ? `Currency conversion. It cost ${money(f.loss, 'USD', 2)} compared with the mid-market rate.` : 'Moved into the index fund. It counts as saved and invested, not spent.'}</p>` : `<label for="catSel" class="label">Category</label><select id="catSel">${Object.keys(CATS).filter(c => c !== 'Transfer').map(c => `<option${c === t.cat ? ' selected' : ''}>${c}</option>`).join('')}</select>`}
+  <div class="btns" style="margin-top:16px">${t.status === 'review' ? `<button class="btn" data-act="confirm" data-id="${t.id}">Confirm</button>` : ''}${f ? `<button class="btn" data-act="openFx" data-id="${f.id}">See rate detail</button>` : ''}<button class="btn ghost" data-act="close">${t.transfer ? 'Close' : 'Done'}</button></div>`;
+  body.dataset.tx = t.id;
+  dlg.showModal();
+}
+function openFx(f) {
+  body.innerHTML = `<h2 id="dlgTitle">Conversion on ${fmtDate(f.date)}</h2><p style="margin:4px 0 0;color:var(--soft)" class="num">${money(f.sent, 'AUD', 2)} sent → ${money(f.recv, 'USD', 2)} received</p>
+  <div class="cmp"><div><span class="label">Mid-market rate</span><b class="num">${f.mid.toFixed(4)}</b></div><div><span class="label">Rate you got</span><b class="num">${f.exec.toFixed(4)}</b></div></div>
+  <p style="margin:0">You got ${f.pct.toFixed(2)}% less than the mid-market rate on this conversion. That's <b class="num">${money(f.loss, 'USD', 2)}</b> lost to the exchange rate.</p>
+  <div class="btns" style="margin-top:16px"><button class="btn ghost" data-act="close">Close</button></div>`;
+  delete body.dataset.tx;
+  if (!dlg.open) dlg.showModal();
+}
+function closeDlg() {
+  const id = body.dataset.tx, sel = document.getElementById('catSel');
+  if (id && sel) { const t = tx.find(x => x.id === id); if (t.cat !== sel.value) { t.cat = sel.value; toast('Category updated'); } }
+  dlg.close(); render();
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+dlg.addEventListener('cancel', e => { e.preventDefault(); closeDlg(); });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tab) return go(b.dataset.tab);
+  if (b.dataset.go) return go(b.dataset.go);
+  if (b.dataset.seg) { S[b.dataset.seg === 'fx' ? 'fxPeriod' : 'period'] = b.dataset.v; return render(); }
+  if (b.dataset.filter) { S.filter = b.dataset.filter; return render(); }
+  if (b.dataset.tx) return openTx(tx.find(t => t.id === b.dataset.tx));
+  if (b.dataset.fx) return openFx(fx.find(f => f.id === b.dataset.fx));
+  const a = b.dataset.act;
+  if (a === 'close') return closeDlg();
+  if (a === 'openFx') return openFx(fx.find(f => f.id === b.dataset.id));
+  if (a === 'confirm') { const t = tx.find(x => x.id === b.dataset.id); const sel = document.getElementById('catSel'); if (sel) t.cat = sel.value; t.status = 'confirmed'; dlg.close(); toast('Confirmed and added to your totals'); return render(); }
+  if (a === 'confirmAll') { tx.forEach(t => { if (t.status === 'review') t.status = 'confirmed'; }); toast('All confirmed and added to your totals'); return render(); }
+  if (a === 'goReview') { S.filter = 'review'; return go('tx'); }
+  if (a === 'upload') { const ac = acct(b.dataset.id); ac.last = new Date(today.getTime() - 3 * DAY); toast(`Demo only: pretend a ${ac.name} statement was uploaded`); return render(); }
+  if (a === 'sync') { const ac = acct(b.dataset.id); b.textContent = 'Syncing…'; b.disabled = true; setTimeout(() => { ac.synced = 0.5; toast(`${ac.name} is up to date`); render(); }, 900); return; }
+  if (a === 'addGoal') return toast('Demo only: goal setup isn’t included here');
+});
+
+render();
+}
+</script>
+</body>
+</html>

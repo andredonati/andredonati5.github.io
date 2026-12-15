@@ -37,6 +37,19 @@ export const demos: Demo[] = [
     ],
     src: '/demos/inspection-portal.html',
   },
+  {
+    id: 'financials-app',
+    title: 'Two-currency finance app',
+    kind: 'Personal finance & reporting',
+    summary:
+      'A personal finance app I designed and built for someone who earns in Australian dollars and spends in US dollars. It pulls every account into one view and shows exactly what each currency conversion really costs.',
+    features: [
+      'Spending, savings and investing totals across every account',
+      'The real cost of each conversion compared with the mid-market rate',
+      'Statement uploads with a quick review step before anything is counted',
+    ],
+    src: '/demos/financials-app.html',
+  },
 ]
 
 export const prototypeOffer = {
