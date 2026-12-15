@@ -20,6 +20,7 @@ const year = new Date().getFullYear()
         <nav class="links" aria-label="Footer">
           <RouterLink to="/work">Work</RouterLink>
           <RouterLink to="/services">Services</RouterLink>
+          <RouterLink to="/prototypes">Custom apps &amp; prototypes</RouterLink>
           <RouterLink to="/about">About</RouterLink>
           <RouterLink to="/dallas-fort-worth">Dallas–Fort Worth</RouterLink>
           <RouterLink to="/book">Book a call</RouterLink>

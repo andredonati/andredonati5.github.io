@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<script>if(window.self!==window.top)document.documentElement.classList.add("embedded")</script>
+<style>html.embedded .ribbon,html.embedded .dd,html.embedded body>footer{display:none}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dog boarding CRM demo</title>
+<meta name="claude:search" content="An interactive demo of a custom booking and client management app for a dog boarding kennel, filled with made-up sample data. Staff can see today's check-ins and check-outs, a week of kennel occupancy, dog and owner profiles with vaccination alerts, and invoices, and can add a booking. Built as a portfolio piece by Donati Designs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f2f7,#111312);--card:light-dark(#fff,#1c1f1e);--ink:light-dark(#1c1c1e,#f2f2f7);--soft:light-dark(#6b6b70,#aeaeb4);
+--line:light-dark(#e5e5ea,#2c302f);--deep:#221858;--pur:light-dark(#2e6e5e,#7fc4b0);--lilac:#b9a8ff;--mint:#7fdcc0;
+--brand:#2e6e5e;--brand-dk:#245a4d;--amber:#d98b3f;--amber-tx:light-dark(#9a5a1f,#f0b77a);--atint:light-dark(#fbeedf,#3a2a18);
+--tint:light-dark(#e4efec,#1d3530);--mtint:light-dark(#e5f3ea,#173a2a);--mtext:light-dark(#2f7a4f,#86d4a6);--err:light-dark(#c8302a,#ff8a80);--etint:light-dark(#ffeae9,#3d2320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.1}
+button,input,select{font:inherit;font-size:16px}
+a{color:var(--pur)}
+.scroll{overflow-x:auto}
+.ribbon{background:var(--deep);color:#fbfaf6;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px}
+.ribbon b{font-family:"Space Grotesk";font-size:16px}
+.ribbon a{color:var(--lilac);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+header.app{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+header.app h1{font-size:clamp(28px,5vw,40px)}
+header.app p{margin:4px 0 0;color:var(--soft)}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand-dk)}.btn.ghost{background:var(--tint);color:var(--ink)}
+:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px}
+nav.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;min-height:44px;padding:0 14px;color:var(--soft);font-weight:600;cursor:pointer}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--pur)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--brand);color:#fbfaf6;border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font:700 34px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#fff}
+.kpi span{font-size:14px;color:#d8d2f5}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-size:20px;margin-bottom:10px}
+.row{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;color:#1c1c1e}
+.row .who{flex:1}.row .who b{display:block}.row .who small{color:var(--soft)}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--tint);color:var(--pur);font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--mtint);color:var(--mtext)}.tag.bad{background:var(--etint);color:var(--err)}
+.row button{flex:none}
+.small{min-height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);font-weight:600}
+.cal{display:grid;grid-template-columns:130px repeat(7,minmax(64px,1fr));gap:4px;min-width:640px}
+.cal .h{font-size:13px;color:var(--soft);text-align:center;padding:4px}
+.cal .h.today{color:var(--pur);font-weight:700}
+.cal .k{font-size:14px;font-weight:600;padding:8px 4px}
+.cal .c{min-height:44px;border-radius:8px;background:var(--tint)}
+.cal .c.on{background:var(--amber);color:#2a1a08;font-size:13px;font-weight:600;padding:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.occ{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.occ div{text-align:center;font-size:13px;color:var(--soft)}
+.occ i{display:block;height:70px;background:var(--tint);border-radius:6px;position:relative;margin-bottom:4px}
+.occ i s{position:absolute;left:0;right:0;bottom:0;background:var(--brand);border-radius:6px;text-decoration:none}
+.search{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink);margin-bottom:12px}
+.pets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.pet h3{font-size:19px}.pet p{margin:6px 0;color:var(--soft);font-size:15px}
+.pet dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px;margin:8px 0 0}.pet dt{color:var(--soft)}
+dialog{border:0;border-radius:12px;padding:0;background:var(--card);color:var(--ink);width:min(520px,94vw)}
+dialog::backdrop{background:rgb(23 20 43/.55)}
+form.f{padding:20px;display:grid;gap:12px}
+form.f label{display:grid;gap:4px;font-size:14px;font-weight:600}
+form.f input,form.f select{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{min-height:20px;font-size:14px;color:var(--err)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c1c1e;color:#fbfaf6;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.note{font-size:13px;color:var(--soft);margin-top:20px}
+footer{background:var(--deep);color:#d8d2f5;padding:28px 16px;margin-top:20px}
+footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer h3{color:#fbfaf6;font-size:22px}footer p{margin:4px 0 0;max-width:60ch}
+footer a.btn{display:inline-grid;place-items:center;text-decoration:none}
+footer a.btn{background:var(--lilac);color:#17142b}footer a.btn:hover{background:#c9bcff}footer h3{font-family:"Space Grotesk",Inter,sans-serif}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="ribbon"><span><b>Donati Designs.</b> Live demo based on the custom CRM I built for M&amp;D Resort, a dog boarding business in Plano, Texas. All names and data in this demo are made up.</span><a href="https://adonati.com/?utm_source=website&amp;utm_medium=demo&amp;utm_campaign=dog-boarding-crm">adonati.com →</a></div>
+
+<div class="wrap">
+<header class="app">
+  <div><h1>Hilltop Hounds Lodge</h1><p id="today"></p></div>
+  <button class="btn" id="newBtn">New booking</button>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="today" aria-selected="true">Today</button>
+  <button role="tab" data-t="week">Kennel calendar</button>
+  <button role="tab" data-t="dogs">Dogs &amp; owners</button>
+  <button role="tab" data-t="bills">Invoices</button>
+</nav>
+
+<section id="v-today"></section>
+<section id="v-week" hidden></section>
+<section id="v-dogs" hidden></section>
+<section id="v-bills" hidden></section>
+
+<p class="note">Sample data only: every dog, owner, phone number and amount on this page is fictional. Changes you make stay in this browser tab.</p>
+</div>
+
+<footer><div class="in">
+  <div><h3>Spending your evenings on spreadsheets and text messages?</h3><p>I build simple, custom tools like this one for small businesses, so bookings, records and invoices live in one place.</p></div>
+  <a class="btn" href="https://adonati.com/?utm_source=website&amp;utm_medium=demo&amp;utm_campaign=dog-boarding-crm">Talk to Donati Designs</a>
+</div></footer>
+
+<dialog id="dlg"><form class="f" id="bookForm">
+  <h2>New booking</h2>
+  <label>Dog<select id="fDog"></select></label>
+  <div class="two"><label>Check-in<input type="date" id="fIn" required></label><label>Check-out<input type="date" id="fOut" required></label></div>
+  <label>Kennel<select id="fKen"></select></label>
+  <label>Extras<select id="fExtra"><option value="0">None</option><option value="15">Daily walk (+$15/night)</option><option value="25">Grooming on departure (+$25)</option></select></label>
+  <div class="msg" id="fMsg"></div>
+  <div class="two"><button type="button" class="btn ghost" id="fCancel">Cancel</button><button class="btn">Save booking</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D=86400000,t0=new Date();t0.setHours(0,0,0,0);
+const day=n=>new Date(t0.getTime()+n*D);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const[y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
+const fmt=d=>d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toFixed(2);
+const RATE=55;
+const cols=['#bcd9d1','#f5cfa6','#c4d9e1','#d3cde6','#f0dca8','#e6c0b5'];
+const kennels=['Suite 1','Suite 2','Run A','Run B','Run C','Run D'];
+const owners=[
+ {id:1,name:'Priya Natarajan',phone:'0400 000 101',email:'priya@example.com'},
+ {id:2,name:'Tom & Ellie Baxter',phone:'0400 000 102',email:'baxters@example.com'},
+ {id:3,name:'Marcus Lee',phone:'0400 000 103',email:'marcus@example.com'},
+ {id:4,name:'Grace O’Connell',phone:'0400 000 104',email:'grace@example.com'},
+ {id:5,name:'Sam Rivera',phone:'0400 000 105',email:'sam@example.com'}];
+const dogs=[
+ {id:1,name:'Biscuit',breed:'Cavoodle',age:3,owner:1,vax:30,diet:'Grain-free kibble, 2 cups/day',notes:'Nervous with thunder, loves squeaky toys'},
+ {id:2,name:'Juno',breed:'Kelpie',age:5,owner:2,vax:-4,diet:'Own food supplied',notes:'Escape artist: double-check gates'},
+ {id:3,name:'Pickles',breed:'French Bulldog',age:2,owner:2,vax:120,diet:'Wet food, morning and night',notes:'No long walks in heat'},
+ {id:4,name:'Ranger',breed:'German Shepherd',age:7,owner:3,vax:12,diet:'Senior kibble + joint supplement',notes:'Medication at 8am (in labelled bag)'},
+ {id:5,name:'Mochi',breed:'Shiba Inu',age:4,owner:4,vax:200,diet:'Raw diet, frozen packs supplied',notes:'Prefers own kennel, not group play'},
+ {id:6,name:'Toffee',breed:'Labrador',age:1,owner:5,vax:60,diet:'Puppy food, 3 meals',notes:'Very social, great in group play'}];
+let bookings=[
+ {id:1,dog:1,ken:0,in:-2,out:0,extra:15,status:'in'},
+ {id:2,dog:2,ken:2,in:0,out:4,extra:0,status:'due'},
+ {id:3,dog:3,ken:3,in:0,out:4,extra:0,status:'due'},
+ {id:4,dog:4,ken:1,in:-3,out:2,extra:15,status:'in'},
+ {id:5,dog:5,ken:4,in:-1,out:3,extra:25,status:'in'},
+ {id:6,dog:6,ken:5,in:2,out:6,extra:15,status:'booked'},
+ {id:7,dog:1,ken:0,in:5,out:8,extra:0,status:'booked'}].map(b=>({...b,in:day(b.in),out:day(b.out)}));
+let invoices=[
+ {no:1041,owner:3,amt:420,due:-10,paid:true},{no:1042,owner:1,amt:165,due:-3,paid:false},
+ {no:1043,owner:4,amt:310,due:5,paid:false},{no:1044,owner:2,amt:495,due:-20,paid:true}].map(i=>({...i,due:day(i.due)}));
+let nextId=8,nextInv=1045;
+const dog=id=>dogs.find(d=>d.id===id),own=id=>owners.find(o=>o.id===id);
+const nights=b=>Math.round((b.out-b.in)/D);
+const cost=b=>nights(b)*RATE+(b.extra===25?25:b.extra*nights(b));
+const av=d=>`<span class="av" style="background:${cols[d.id%cols.length]}">${esc(d.name[0])}</span>`;
+const vaxTag=d=>d.vax<0?`<span class="tag bad">Vaccination expired</span>`:d.vax<=30?`<span class="tag">Vax due in ${d.vax} days</span>`:`<span class="tag ok">Vaccinations current</span>`;
+const $=id=>document.getElementById(id);
+const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)};
+$('today').textContent=t0.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+function rowFor(b,kind){
+  const d=dog(b.dog),o=own(d.owner);
+  const act=kind==='in'?(b.status==='due'?`<button class="btn small" data-ci="${b.id}">Check in</button>`:`<span class="tag ok">Checked in</span>`)
+    :(b.status==='out'?`<span class="tag ok">Gone home</span>`:`<button class="btn small" data-co="${b.id}">Check out</button>`);
+  return `<div class="row">${av(d)}<div class="who"><b>${esc(d.name)} <small>· ${esc(kennels[b.ken])}</small></b><small>${esc(o.name)} · ${esc(o.phone)}</small><br>${d.vax<0?vaxTag(d):''}</div>${act}</div>`;
+}
+function renderToday(){
+  const same=(a,b)=>a.getTime()===b.getTime();
+  const ins=bookings.filter(b=>same(b.in,t0)),outs=bookings.filter(b=>same(b.out,t0));
+  const stay=bookings.filter(b=>b.in<=t0&&b.out>t0&&b.status!=='due'&&b.status!=='booked').length;
+  const owed=invoices.filter(i=>!i.paid).reduce((s,i)=>s+i.amt,0);
+  const alerts=dogs.filter(d=>d.vax<=30);
+  $('v-today').innerHTML=`<div class="kpis">
+    <div class="kpi"><b>${stay}/${kennels.length}</b><span>Kennels occupied tonight</span></div>
+    <div class="kpi"><b>${ins.length}</b><span>Arrivals today</span></div>
+    <div class="kpi"><b>${outs.length}</b><span>Departures today</span></div>
+    <div class="kpi"><b>${money(owed)}</b><span>Unpaid invoices</span></div></div>
+  <div class="grid2">
+    <div class="card"><h2>Arriving today</h2>${ins.map(b=>rowFor(b,'in')).join('')||'<p>No arrivals.</p>'}</div>
+    <div class="card"><h2>Going home today</h2>${outs.map(b=>rowFor(b,'out')).join('')||'<p>No departures.</p>'}</div>
+    <div class="card"><h2>Care notes for dogs in today</h2>${bookings.filter(b=>b.in<=t0&&b.out>=t0).map(b=>{const d=dog(b.dog);return `<div class="row">${av(d)}<div class="who"><b>${esc(d.name)}</b><small>${esc(d.diet)}. ${esc(d.notes)}.</small></div></div>`}).join('')}</div>
+    <div class="card"><h2>Vaccination alerts</h2>${alerts.map(d=>`<div class="row">${av(d)}<div class="who"><b>${esc(d.name)}</b><small>${esc(own(d.owner).name)}</small></div>${vaxTag(d)}</div>`).join('')}</div>
+  </div>`;
+}
+function renderWeek(){
+  const days=[...Array(7)].map((_,i)=>day(i-1));
+  let h=`<div class="h"></div>`+days.map(d=>`<div class="h${d.getTime()===t0.getTime()?' today':''}">${fmt(d)}</div>`).join('');
+  kennels.forEach((k,ki)=>{h+=`<div class="k">${k}</div>`;days.forEach(d=>{const b=bookings.find(b=>b.ken===ki&&b.in<=d&&b.out>d&&b.status!=='out');h+=b?`<div class="c on" title="${esc(dog(b.dog).name)}">${esc(dog(b.dog).name)}</div>`:`<div class="c"></div>`})});
+  const occ=days.map(d=>bookings.filter(b=>b.in<=d&&b.out>d&&b.status!=='out').length);
+  $('v-week').innerHTML=`<div class="card"><h2>Kennel calendar</h2><div class="scroll"><div class="cal">${h}</div></div>
+  <h2 style="margin-top:20px">Occupancy this week</h2><div class="occ">${occ.map((n,i)=>`<div><i><s style="height:${Math.round(n/kennels.length*100)}%"></s></i>${n}/${kennels.length}<br>${fmt(days[i]).split(' ')[0]}</div>`).join('')}</div></div>`;
+}
+function renderDogs(q=''){
+  q=q.toLowerCase();
+  const list=dogs.filter(d=>(d.name+d.breed+own(d.owner).name).toLowerCase().includes(q));
+  $('v-dogs').innerHTML=`<input class="search" id="q" placeholder="Search dogs, breeds or owners" value="${esc(q)}" aria-label="Search">
+  <div class="pets">${list.map(d=>{const o=own(d.owner),n=bookings.filter(b=>b.dog===d.id).length;return `<div class="card pet"><div class="row" style="border:0;padding-top:0">${av(d)}<div class="who"><h3>${esc(d.name)}</h3><small>${esc(d.breed)}, ${d.age} yrs</small></div></div>${vaxTag(d)}
+  <dl><dt>Owner</dt><dd>${esc(o.name)}</dd><dt>Phone</dt><dd>${esc(o.phone)}</dd><dt>Email</dt><dd>${esc(o.email)}</dd><dt>Diet</dt><dd>${esc(d.diet)}</dd><dt>Notes</dt><dd>${esc(d.notes)}</dd><dt>Stays</dt><dd>${n} booked</dd></dl></div>`}).join('')||'<p>No matches.</p>'}</div>`;
+  const s=$('q');s.oninput=e=>{renderDogs(e.target.value);const n=$('q');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+}
+function renderBills(){
+  $('v-bills').innerHTML=`<div class="card"><h2>Invoices</h2><table class="stack"><thead><tr><th>Invoice</th><th>Client</th><th>Amount</th><th>Due</th><th>Status</th></tr></thead><tbody>
+  ${invoices.slice().sort((a,b)=>b.no-a.no).map(i=>{const late=!i.paid&&i.due<t0;return `<tr><td>#${i.no}</td><td>${esc(own(i.owner).name)}</td><td>${money(i.amt)}</td><td>${fmt(i.due)}</td><td>${i.paid?'<span class="tag ok">Paid</span>':`<span class="tag${late?' bad':''}">${late?'Overdue':'Sent'}</span> <button class="btn small ghost" data-pay="${i.no}">Mark paid</button>`}</td></tr>`}).join('')}
+  </tbody></table></div>`;
+}
+const renders={today:renderToday,week:renderWeek,dogs:()=>renderDogs(),bills:renderBills};
+let cur='today';
+function show(t){cur=t;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  Object.keys(renders).forEach(k=>$('v-'+k).hidden=k!==t);renders[t]()}
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)});
+document.body.addEventListener('click',e=>{
+  const ci=e.target.dataset.ci,co=e.target.dataset.co,pay=e.target.dataset.pay;
+  if(ci){const b=bookings.find(x=>x.id==ci);b.status='in';toast(`${dog(b.dog).name} checked in`);renders[cur]()}
+  if(co){const b=bookings.find(x=>x.id==co);b.status='out';const d=dog(b.dog);invoices.push({no:nextInv++,owner:d.owner,amt:cost(b),due:day(7),paid:false});toast(`${d.name} checked out. Invoice #${nextInv-1} for ${money(cost(b))} created`);renders[cur]()}
+  if(pay){invoices.find(i=>i.no==pay).paid=true;toast(`Invoice #${pay} marked paid`);renders[cur]()}
+});
+const dlg=$('dlg');
+$('fDog').innerHTML=dogs.map(d=>`<option value="${d.id}">${esc(d.name)} (${esc(own(d.owner).name)})</option>`).join('');
+$('fKen').innerHTML=kennels.map((k,i)=>`<option value="${i}">${k}</option>`).join('');
+$('newBtn').onclick=()=>{$('fIn').value=iso(day(1));$('fOut').value=iso(day(3));$('fMsg').textContent='';dlg.showModal()};
+$('fCancel').onclick=()=>dlg.close();
+$('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const b={id:nextId++,dog:+$('fDog').value,ken:+$('fKen').value,in:parse($('fIn').value),out:parse($('fOut').value),extra:+$('fExtra').value,status:'booked'};
+  if(b.out<=b.in){$('fMsg').textContent='Check-out must be after check-in.';return}
+  const clash=bookings.find(x=>x.ken===b.ken&&x.status!=='out'&&x.in<b.out&&b.in<x.out);
+  if(clash){$('fMsg').textContent=`${kennels[b.ken]} is taken by ${dog(clash.dog).name} on those dates. Try another kennel.`;return}
+  bookings.push(b);dlg.close();toast(`Booked ${dog(b.dog).name}: ${nights(b)} nights, ${money(cost(b))}`);renders[cur]();
+});
+show('today');
+}
+</script>
+</body>
+</html>

@@ -14,6 +14,7 @@ watch(
 const links = [
   { to: '/work', label: 'Work' },
   { to: '/services', label: 'Services' },
+  { to: '/prototypes', label: 'Prototypes' },
   { to: '/about', label: 'About' },
 ]
 </script>
