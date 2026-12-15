@@ -16,7 +16,7 @@ export const demos: Demo[] = [
     title: 'Dog boarding CRM',
     kind: 'Bookings & client management',
     summary:
-      'A booking and client system for a boarding kennel. Staff see today’s arrivals and departures, which kennels are free this week, each dog’s vaccinations and notes, and which invoices are unpaid.',
+      'Based on the booking and client system I built for M&D Resort, a dog boarding business in Plano, Texas. Staff see today’s arrivals and departures, which kennels are free this week, each dog’s vaccinations and notes, and which invoices are unpaid.',
     features: [
       'Check dogs in and out, with an invoice created on check-out',
       'A week view of every kennel, with double bookings caught',
@@ -39,10 +39,9 @@ export const demos: Demo[] = [
   },
 ]
 
-// SUGGESTED PRICE, TO BE CONFIRMED BY ANDREA BEFORE MERGING.
 export const prototypeOffer = {
   name: 'Clickable prototype',
-  price: 'US$1,000 / A$1,500',
+  price: 'US$1,000',
   turnaround: 'About 1 to 2 weeks',
   includes: [
     'A short call to map how the work runs today',
